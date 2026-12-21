@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dee01dd2f55e438bbe2b9e7a0b0d52f2, type: 3}
+  m_Name: Shadow_Wolf_Attack
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Enemy.EnemyAttackDefinition
+  damage: 21
+  range: 1.36
+  verticalReach: 1.1
+  halfAngle: 55
+  windup: 0.54
+  activeTime: 0.21
+  recovery: 0.78
+  knockback: 1.8
+  lungeSpeed: 4.65

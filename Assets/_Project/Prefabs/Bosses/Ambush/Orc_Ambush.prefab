@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4535633088735201052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2332503951613834780}
+  - component: {fileID: 5841291506364382132}
+  - component: {fileID: 7489006055033471587}
+  - component: {fileID: 5564878116231888481}
+  - component: {fileID: 4465869703509241619}
+  - component: {fileID: 1451775647618933009}
+  - component: {fileID: 850808300682574777}
+  - component: {fileID: 9209028431386429264}
+  - component: {fileID: 7322828878806559656}
+  - component: {fileID: 3437011484302347613}
+  - component: {fileID: 4076360703646021927}
+  m_Layer: 0
+  m_Name: Orc_Ambush
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2332503951613834780
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5614953836935738204}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!195 &5841291506364382132
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.58
+  m_Speed: 3.31
+  m_Acceleration: 9
+  avoidancePriority: 50
+  m_AngularSpeed: 340
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 0
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
+--- !u!136 &7489006055033471587
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.58
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &5564878116231888481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e132f397cb584280a14deb29047d7968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Combat.HealthSystem
+  maximum: 175
+--- !u!114 &4465869703509241619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f227caf699d94c81b4ce3124ea2c822b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Combat.Damageable
+  faction: 2
+--- !u!114 &1451775647618933009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4eac842f7dc40b1be49c2656ac3ce49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Combat.Hurtbox
+  target: {fileID: 4465869703509241619}
+--- !u!114 &850808300682574777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edcbfc1706814da0a994481d04a46b89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Enemy.EnemyMovement
+  repathInterval: 0.18
+  projectionRadius: 1.25
+--- !u!114 &9209028431386429264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 949c0694f0c443c9afe7e36f28bd8fd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Enemy.EnemyDetection
+  target: {fileID: 0}
+  obstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  eyeHeight: 1.28
+  targetHeight: 0.9
+--- !u!114 &7322828878806559656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 369a7555e71cf4c1bbcc64989ab7a480, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Boss.BossStrike
+--- !u!114 &3437011484302347613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e415dc7f1fcd24a24acc7f4811934edf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Boss.AmbushBoss
+  animator: {fileID: 1949071377968965926}
+  body: {fileID: 7489006055033471587}
+  attack: {fileID: 11400000, guid: 9c50108c842d34cc09b3c713afd3b73d, type: 2}
+  visibilitySize: {x: 2.7, y: 2, z: 2.7}
+  walkSpeed: 1.65
+  runSpeed: 3.31
+  repathInterval: 0.45
+  canGuard: 0
+  attackPlaybackSpeed: 0.62
+  retreatDistance: 0
+  windupPresentation: {fileID: 4076360703646021927}
+--- !u!114 &4076360703646021927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4535633088735201052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd535a7409547f8996e926426db8ab7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Enemy.EnemyHealth
+  surfaces:
+  - {fileID: 2358221364212274533}
+  hurtbox: {fileID: 7489006055033471587}
+--- !u!1001 &5361231610097702071
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2332503951613834780}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_Name
+      value: Orc_RigValidation
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 18aeeb9c58a57404fa341e3f6eee80d9, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+--- !u!95 &1949071377968965926 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+  m_PrefabInstance: {fileID: 5361231610097702071}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &2358221364212274533 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -1523062848813268526, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+  m_PrefabInstance: {fileID: 5361231610097702071}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5614953836935738204 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 45e29f87ba9fc4be3bda159936e3ffb3, type: 3}
+  m_PrefabInstance: {fileID: 5361231610097702071}
+  m_PrefabAsset: {fileID: 0}

@@ -1,0 +1,14 @@
+{
+  "originalFilesSHA256": {
+    "Assets/_Project/Scenes/AshenVillage.unity": "bd92c3d99acbfe61093eb802ca39ede094ca1f3d7cce578e16dfeec7ae2bda9b",
+    "Assets/_Project/Scenes/AshenVillage.unity.meta": "6dc34790bc92b99ca02006f69f7bee1efb716272ab69cd50137c30cccea0aa0c",
+    "Assets/_Project/Settings/Enemies/AshenVillage_NavMesh.asset": "2de974946e6e281fced315fb60eefef287955ab6359ea368fd227d26796c8fdc",
+    "Assets/_Project/Settings/Enemies/AshenVillage_NavMesh.asset.meta": "3444a5cb83acf325c78107c3ea576c35d622a4ac54f2b951ca02219285b3e0fb",
+    "Assets/_Project/Editor/AshenVillageNavigationBaker.cs": "29cf3ce8d72c3f69729b89606b581a1bd4aaf51793b0129301fa59b02ebfff03",
+    "Assets/_Project/Editor/AshenVillageNavigationBaker.cs.meta": "91078fcd2039bbdeb871516c577f8872fe5382b04504450e5b514f5990f36849"
+  },
+  "sceneGUID": "4ee89a799e3914a849d3d9da7ed54f2f",
+  "navigationGUID": "ab97485deb7864c4fb7752c932415760",
+  "originalSceneNavMeshSettings": "\n  serializedVersion: 2\n  m_ObjectHideFlags: 0\n  m_BuildSettings:\n    serializedVersion: 3\n    agentTypeID: 0\n    agentRadius: 0.5\n    agentHeight: 2\n    agentSlope: 45\n    agentClimb: 0.4\n    ledgeDropHeight: 0\n    maxJumpAcrossDistance: 0\n    minRegionArea: 2\n    manualCellSize: 0\n    cellSize: 0.16666667\n    manualTileSize: 0\n    tileSize: 256\n    buildHeightMesh: 0\n    maxJobWorkers: 0\n    preserveTilesOutsideBounds: 0\n    debug:\n      m_Flags: 0\n  m_NavMeshData: {fileID: 0}\n",
+  "prefabAndInspectorSnapshot": "INSPECTOR_AND_NAV_BASELINE.tsv"
+}

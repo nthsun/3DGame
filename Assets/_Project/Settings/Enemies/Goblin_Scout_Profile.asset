@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9dfee8c05a644e0a8f19cdcd9ba1299, type: 3}
+  m_Name: Goblin_Scout_Profile
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Enemy.EnemyProfile
+  tactic: 0
+  attack: {fileID: 11400000, guid: 9d9d78bd8f5f24b41be375ced2481d42, type: 2}
+  detectionRange: 6.2
+  chaseRange: 11
+  alertTime: 0.28
+  memory: 1.8
+  patrolRadius: 1.5
+  walkSpeed: 1.45
+  chaseSpeed: 4.1
+  turnSpeed: 500
+  hitStun: 0.24
+  parryStun: 0.95
+  retreatDistance: 2
+  retreatTime: 0.85
+  circleRadius: 2.5
+  circleTime: 0.9
+  guardTime: 0.9
+  guardCooldown: 2.7
+  guardReduction: 0.55

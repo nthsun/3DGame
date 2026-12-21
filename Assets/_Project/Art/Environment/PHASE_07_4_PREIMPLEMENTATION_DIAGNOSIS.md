@@ -1,0 +1,13 @@
+# SHADOW ARENA · PHASE 07.4 · Chẩn đoán trước khi sửa
+
+| Triệu chứng | Bằng chứng từ mã và asset hiện có |
+| --- | --- |
+| Webcam khó mở hoặc không điều khiển | Nút chỉ nằm trong F8 Settings. WebcamCombatControl kiểm tra WebCamTexture.devices trước khi yêu cầu quyền. Nếu hệ thống chưa trả danh sách thiết bị, phương thức thoát trước lời gọi xin quyền. Opt-in và calibration là hai hành động riêng. Kết nối frame chưa đồng nghĩa có profile hiệu chỉnh, còn Settings đang mở thì chặn lệnh chiến đấu. Phase 07.3 đã ghi nhận Camera MacBook Air thực gửi 640×480 vào cả hai scene và dylib Vision chạy trong Player. Chưa có bằng chứng xác định cấu hình quyền của lượt gặp lỗi được người dùng mô tả. |
+| Giữ chuột chỉ ra một đòn | Cả hai scene mục tiêu đã bật continuousAttacks và log Phase 07.3 ghi bảy đòn khi giữ nút. CombatInputHandler chỉ đọc chuột trong chế độ con trỏ khóa và không dùng webcam. Escape hoặc mất focus giải phóng con trỏ; sau khi có focus lại, KaelInput chưa tự khôi phục capture. Chọn Webcam cũng thay nguồn Light/Heavy. Đây là các điều kiện tái tạo đường mất input. Chưa có bằng chứng loop hold bị hỏng trong chế độ Keyboard & Mouse, khóa con trỏ và đúng scene. |
+| Nối animation và xoay mục tiêu | Các state Light 1/2/3 và Heavy đều có clip và được kích hoạt qua CrossFadeInFixedTime. Mã chỉ nối ở cuối thời lượng đòn, dùng một blend cố định cho vào đòn, nối đòn và về locomotion. WebcamCombatControl.Aim gán rotation tức thời. Cơ chế Tab quét đối tượng nhìn thấy; chưa có raycast từ con trỏ hay marker mục tiêu. |
+| Enemy HP và Death | SwordHitbox đã lọc phe, tầm, tường và trùng theo từng swing. Damageable.Receive tạo Killed ở 0 HP, và EnemyController tắt NavMeshAgent. EnemyHealth chỉ nghe Damageable.Resolved nên thay đổi HP trực tiếp xuống 0 không chạy Death. Goblin/Skeleton có clip Death riêng. State Death của Wolf trỏ Shadow_Wolf_IdleLoop, với tư thế ngã do fallbackPosePivot. Vì clip là loop, phần model có thể tiếp tục pose Idle trong khi nằm. |
+| HUD, prefab và reference | Kael dùng Ancient Sword và hai điểm trên lưỡi Blade Base/Tip từ prefab. Hai scene có Camera, CombatHud, WebcamCombatControl và WebcamControlPanel. Các enemy dùng hurtbox trigger, Animator và NavMeshAgent. Điều khiển, kỹ năng và hiệu ứng sẽ tiếp tục qua các component này. |
+
+Hướng sửa là bổ sung chế độ con trỏ/reticle và marker, cho combat hiện có nhận input ở hai chế độ, xoay có giới hạn trong wind-up, đưa quyền camera lên đầu quy trình và hiển thị trạng thái rõ ràng. Enemy lấy mốc chết trực tiếp từ HealthSystem và giữ pose cuối. Wolf giữ fallback ngã đã có. Không sửa ngưỡng sát thương, nhiệm vụ, scene transition, asset Boss hoặc AshenVillage production.
+
+[Báo cáo và log PHASE 07.3](PHASE_07_3_CONTINUOUS_COMBAT_WEBCAM_REPORT.md).

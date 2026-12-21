@@ -1,0 +1,110 @@
+SCENE	AshenVillage	17	527	33	6	3	3	1	True	False	ExponentialSquared	0.01	Flat	Default-Skybox	False
+CHECK	0	0
+ROOT	Presentation	2	True	(0.00, 0.00, 0.00)	
+ROOT	Scene Navigation	0	True	(0.00, 0.00, 0.00)	
+ROOT	Village Layout	6	True	(0.00, 0.00, 0.00)	
+ROOT	Spawn Points	1	True	(0.00, 0.00, 0.00)	
+ROOT	Helmet1	0	True	(-2.20, 0.51, -1.68)	Assets/_Project/Art/Characters/Armor/Quaternius/Helmet1.fbx
+ROOT	KnightCharacter	2	True	(7.63, 0.00, -3.64)	Assets/_Project/Art/Characters/Bosses/Quaternius/KnightCharacter.fbx
+ROOT	KnightCharacter_ArtPreview	1	True	(7.63, 0.00, 14.42)	Assets/_Project/Art/Characters/Bosses/Quaternius/KnightCharacter_ArtPreview.prefab
+ROOT	Skeleton_Mage	9	True	(9.66, 0.00, 9.21)	Assets/_Project/Art/Characters/Monsters/Skeleton_Mage.fbx
+ROOT	crossbow_2handed	0	True	(9.20, -1.62, 13.24)	Assets/_Project/Art/Characters/Weapons/crossbow_2handed.fbx
+ROOT	staff	0	True	(8.95, 0.90, 7.99)	Assets/_Project/Art/Characters/Weapons/staff.fbx
+ROOT	Goblin_Female	2	True	(5.42, 0.00, 15.47)	Assets/_Project/Art/Characters/Monsters/Quaternius/Goblin_Female.fbx
+ROOT	Goblin_Male	2	True	(9.53, 0.00, 16.23)	Assets/_Project/Art/Characters/Monsters/Quaternius/Goblin_Male.fbx
+ROOT	Rogue	7	True	(10.61, 0.41, 12.99)	Assets/_Project/Art/Characters/Humanoid/Rogue.fbx
+ROOT	Bat	4	True	(-29.70, -9.50, -30.02)	Assets/_Project/Art/Characters/Monsters/Quaternius/Bat.fbx
+ROOT	Kael_Player	2	True	(0.00, 0.08, -8.00)	Assets/_Project/Prefabs/Kael_Player.prefab
+ROOT	Combat Practice	3	True	(3.10, 0.08, -7.35)	
+ROOT	Village Enemy Encounters	3	True	(0.00, 0.00, 0.00)	
+LOC	Presentation/Main Camera	(0.00, 2.62, -12.06)	(15.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Presentation/Directional Light	(0.00, 0.00, 0.00)	(45.00, 325.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Spawn Points/Player Spawn	(0.00, 0.08, -8.00)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Combat Practice	(3.10, 0.08, -7.35)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Combat Practice/Practice Target A	(2.55, 0.08, -4.70)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Combat Practice/Practice Target B	(3.65, 0.08, -4.70)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	Village Enemy Encounters	(0.00, 0.00, 0.00)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+ENEMY_TRANSFORM	Village Enemy Encounters/Goblin_Scout	(-1.45, 0.08, 7.40)	(0.00, 210.00, 0.00)
+ENEMY_TRANSFORM	Village Enemy Encounters/Skeleton_Warrior	(-4.60, 0.08, 11.40)	(0.00, 180.00, 0.00)
+ENEMY_TRANSFORM	Village Enemy Encounters/Shadow_Wolf	(4.00, 0.08, 11.30)	(0.00, 180.00, 0.00)
+COMPONENT	Presentation/Main Camera	KaelOrbitCamera	(0.00, 2.62, -12.06)	followTarget=Kael_Player/Camera Focus[Transform] | input=Kael_Player[KaelInput] | distance=4.2 | sensitivity=0.16 | minPitch=-30 | maxPitch=65 | initialPitch=15 | orbitSmoothTime=0.055 | followSmoothTime=0.1 | obstructionLayers=-1 | probeRadius=0.23 | wallPadding=0.06 | recoverySmoothTime=0.15
+COMPONENT	Scene Navigation	UIDocument	(0.00, 0.00, 0.00)	sourceAsset=null
+COMPONENT	Scene Navigation	FoundationNavigation	(0.00, 0.00, 0.00)	title=Ashen Village | description=WASD Move · Shift Sprint · Space Jump
+Left Alt Dodge · Mouse Look · Esc Cursor | forwardLabel=Enter the Fallen Knight Arena | forwardScene=Assets/_Project/Scenes/BossArena_FallenKnight.unity | showMainMenu=True | acceptCancelShortcut=False
+COMPONENT	Kael_Player	CharacterController	(0.00, 0.08, -8.00)	
+COMPONENT	Kael_Player	KaelMotor	(0.00, 0.08, -8.00)	animator=Kael_Player/Knight_ArtPreview/Knight[Animator] | orbitCamera=Presentation/Main Camera[KaelOrbitCamera] | walkSpeed=4 | sprintSpeed=6.5 | acceleration=20 | deceleration=24 | turnSpeed=720 | gravity=22 | jumpHeight=1.25 | terminalSpeed=35 | groundStickSpeed=2 | dodgeSpeed=9 | dodgeDuration=0.4 | dodgeCooldown=0.55
+COMPONENT	Combat Practice	CombatTraining	(3.10, 0.08, -7.35)	player=Kael_Player[PlayerCombatController] | targets.Array.data[0]=Combat Practice/Practice Target A[CombatTrainingTarget] | targets.Array.data[1]=Combat Practice/Practice Target B[CombatTrainingTarget] | practiceDamage=30 | windup=0.5 | strikeRange=3.25 | knockback=2
+COMPONENT	Combat Practice/Practice Target A	CharacterController	(2.55, 0.08, -4.70)	
+COMPONENT	Combat Practice/Practice Target A	CombatTrainingTarget	(2.55, 0.08, -4.70)	surface=Combat Practice/Practice Target A/Target Surface[MeshRenderer] | knockbackDeceleration=12
+COMPONENT	Combat Practice/Practice Target B	CharacterController	(3.65, 0.08, -4.70)	
+COMPONENT	Combat Practice/Practice Target B	CombatTrainingTarget	(3.65, 0.08, -4.70)	surface=Combat Practice/Practice Target B/Target Surface[MeshRenderer] | knockbackDeceleration=12
+COMPONENT	Combat Practice/Combat HUD	UIDocument	(3.10, 0.08, -7.35)	sourceAsset=null
+COMPONENT	Combat Practice/Combat HUD	CombatHud	(3.10, 0.08, -7.35)	player=Kael_Player[PlayerCombatController] | messageDuration=2.25 | showPracticeControls=True
+COMPONENT	Village Enemy Encounters	EnemyNavigationSurface	(0.00, 0.00, 0.00)	navigation=Assets/_Project/Settings/Enemies/AshenVillage_NavMesh.asset::AshenVillage_NavMesh
+COMPONENT	Village Enemy Encounters/Goblin_Scout	EnemyDetection	(-1.45, 0.08, 7.40)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=0.83 | targetHeight=0.9
+COMPONENT	Village Enemy Encounters/Goblin_Scout	EnemyController	(-1.45, 0.08, 7.40)	profile=Assets/_Project/Settings/Enemies/Goblin_Scout_Profile.asset::Goblin_Scout_Profile
+COMPONENT	Village Enemy Encounters/Skeleton_Warrior	EnemyDetection	(-4.60, 0.08, 11.40)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=1.32 | targetHeight=0.9
+COMPONENT	Village Enemy Encounters/Skeleton_Warrior	EnemyController	(-4.60, 0.08, 11.40)	profile=Assets/_Project/Settings/Enemies/Skeleton_Warrior_Profile.asset::Skeleton_Warrior_Profile
+COMPONENT	Village Enemy Encounters/Shadow_Wolf	EnemyDetection	(4.00, 0.08, 11.30)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=0.58 | targetHeight=0.9
+COMPONENT	Village Enemy Encounters/Shadow_Wolf	EnemyController	(4.00, 0.08, 11.30)	profile=Assets/_Project/Settings/Enemies/Shadow_Wolf_Profile.asset::Shadow_Wolf_Profile
+CAMERA	Presentation/Main Camera	MainCamera	SolidColor	49	False
+SUN	Presentation/Directional Light	(45.00, 325.00, 0.00)	1.75	RGBA(0.820, 0.860, 1.000, 1.000)	Soft
+PATH	Official spawn to Goblin_Scout	(0.00, 0.08, -8.00)	(-1.45, 0.08, 7.40)	True	True	True	PathComplete	15.47	2
+PATH	Official spawn to Skeleton_Warrior	(0.00, 0.08, -8.00)	(-4.60, 0.08, 11.40)	True	True	True	PathComplete	19.97	3
+PATH	Official spawn to Shadow_Wolf	(0.00, 0.08, -8.00)	(4.00, 0.08, 11.30)	True	True	True	PathComplete	19.99	3
+TARGET_HEIGHT	Practice Target A	(2.55, 0.08, -4.70)
+TARGET_HEIGHT	Practice Target B	(3.65, 0.08, -4.70)
+SCENE	AshenVillage_EnvironmentPreview	9	1035	410	77	16	1	13	False	True	ExponentialSquared	0.0128	Trilight	Horizon at dusk	False
+CHECK	0	0
+ROOT	Main Camera	0	True	(0.00, 2.68, -28.06)	
+ROOT	00 Terrain and backdrop	9	True	(0.00, 0.00, 0.00)	
+ROOT	01 Village Entrance	72	True	(0.00, 0.00, 0.00)	
+ROOT	02 Village Center	95	True	(0.00, 0.00, 0.00)	
+ROOT	03 Abandoned District	74	True	(0.00, 0.00, 0.00)	
+ROOT	04 Combat Area	75	True	(0.00, 0.00, 0.00)	
+ROOT	05 Dusk lighting	2	True	(0.00, 0.00, 0.00)	
+ROOT	Preview_EnvironmentSupport	0	True	(0.00, 0.00, 0.00)	Assets/_Project/Art/Environment/AshenVillagePreview/Preview_EnvironmentSupport.prefab
+ROOT	Kael_Player	2	True	(0.00, 0.06, -24.00)	Assets/_Project/Prefabs/Kael_Player.prefab
+LOC	Main Camera	(0.00, 2.68, -28.06)	(15.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	00 Terrain and backdrop/Walkable ground	(0.00, 0.00, 0.00)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	02 Village Center/The silent well	(-4.25, -0.02, 1.70)	(0.00, 14.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	04 Combat Area/Clear fighting ground 18 x 16 m	(0.00, 0.00, 0.00)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+LOC	04 Combat Area/Existing combat encounters	(0.00, 0.00, 0.00)	(0.00, 0.00, 0.00)	(1.00, 1.00, 1.00)
+ENEMY_TRANSFORM	04 Combat Area/Existing combat encounters/Goblin_Scout	(-3.00, 0.04, 21.00)	(0.00, 175.00, 0.00)
+ENEMY_TRANSFORM	04 Combat Area/Existing combat encounters/Skeleton_Warrior	(2.65, 0.04, 22.40)	(0.00, 197.00, 0.00)
+ENEMY_TRANSFORM	04 Combat Area/Existing combat encounters/Shadow_Wolf	(6.04, 0.04, 25.80)	(0.00, 204.00, 0.00)
+COMPONENT	Main Camera	KaelOrbitCamera	(0.00, 2.68, -28.06)	followTarget=Kael_Player/Camera Focus[Transform] | input=Kael_Player[KaelInput] | distance=4.2 | sensitivity=0.16 | minPitch=-30 | maxPitch=65 | initialPitch=15 | orbitSmoothTime=0.055 | followSmoothTime=0.1 | obstructionLayers=-1 | probeRadius=0.23 | wallPadding=0.06 | recoverySmoothTime=0.15
+COMPONENT	04 Combat Area/Existing combat encounters/Goblin_Scout	EnemyDetection	(-3.00, 0.04, 21.00)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=0.83 | targetHeight=0.9
+COMPONENT	04 Combat Area/Existing combat encounters/Goblin_Scout	EnemyController	(-3.00, 0.04, 21.00)	profile=Assets/_Project/Settings/Enemies/Goblin_Scout_Profile.asset::Goblin_Scout_Profile
+COMPONENT	04 Combat Area/Existing combat encounters/Skeleton_Warrior	EnemyDetection	(2.65, 0.04, 22.40)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=1.32 | targetHeight=0.9
+COMPONENT	04 Combat Area/Existing combat encounters/Skeleton_Warrior	EnemyController	(2.65, 0.04, 22.40)	profile=Assets/_Project/Settings/Enemies/Skeleton_Warrior_Profile.asset::Skeleton_Warrior_Profile
+COMPONENT	04 Combat Area/Existing combat encounters/Shadow_Wolf	EnemyDetection	(6.04, 0.04, 25.80)	target=Kael_Player[Damageable] | obstructionLayers=-1 | eyeHeight=0.58 | targetHeight=0.9
+COMPONENT	04 Combat Area/Existing combat encounters/Shadow_Wolf	EnemyController	(6.04, 0.04, 25.80)	profile=Assets/_Project/Settings/Enemies/Shadow_Wolf_Profile.asset::Shadow_Wolf_Profile
+COMPONENT	Preview_EnvironmentSupport	Volume	(0.00, 0.00, 0.00)	priority=8 | blendDistance=0 | weight=1 | sharedProfile=Assets/_Project/Art/Environment/AshenVillagePreview/Preview_EnvironmentSupport.prefab::Ashen dusk grade
+COMPONENT	Preview_EnvironmentSupport	EnemyNavigationSurface	(0.00, 0.00, 0.00)	navigation=Assets/_Project/Art/Environment/AshenVillagePreview/Preview_EnvironmentSupport.prefab::Preview walkable geometry
+COMPONENT	Kael_Player	CharacterController	(0.00, 0.06, -24.00)	
+COMPONENT	Kael_Player	KaelMotor	(0.00, 0.06, -24.00)	animator=Kael_Player/Knight_ArtPreview/Knight[Animator] | orbitCamera=Main Camera[KaelOrbitCamera] | walkSpeed=4 | sprintSpeed=6.5 | acceleration=20 | deceleration=24 | turnSpeed=720 | gravity=22 | jumpHeight=1.25 | terminalSpeed=35 | groundStickSpeed=2 | dodgeSpeed=9 | dodgeDuration=0.4 | dodgeCooldown=0.55
+CAMERA	Main Camera	MainCamera	Skybox	49	True
+SUN	05 Dusk lighting/Low amber dusk key	(24.00, 219.00, 1.00)	1.04	RGBA(1.000, 0.840, 0.700, 1.000)	Soft
+SUN	05 Dusk lighting/Cool cloud bounce	(49.00, 42.00, 357.00)	0.49	RGBA(0.580, 0.700, 1.000, 1.000)	None
+PATH	Entrance to Village Center	(0.00, 0.02, -24.00)	(1.00, 0.02, 4.00)	True	True	True	PathComplete	28.02	2
+PATH	Village Center to Abandoned District	(1.00, 0.02, 4.00)	(-18.00, 0.02, 14.00)	True	True	True	PathComplete	23.74	4
+PATH	Village Center to Combat Yard	(1.00, 0.02, 4.00)	(0.00, 0.02, 24.00)	True	True	True	PathComplete	20.02	2
+PATH	Abandoned District to Combat Yard	(-18.00, 0.02, 14.00)	(0.00, 0.02, 24.00)	True	True	True	PathComplete	21.73	4
+PATH	Yard to Goblin_Scout	(0.00, 0.02, 24.00)	(-3.00, 0.04, 21.00)	True	True	True	PathComplete	4.24	2
+PATH	Yard to Skeleton_Warrior	(0.00, 0.02, 24.00)	(2.65, 0.04, 22.40)	True	True	True	PathComplete	3.10	2
+PATH	Yard to Shadow_Wolf	(0.00, 0.02, 24.00)	(6.04, 0.04, 25.80)	True	True	True	PathComplete	6.30	2
+CANDIDATE	(0.00, 0.06, -24.00)	False	True	(0.00, 0.04, -24.00)
+PATH	Entrance to candidate (0.00, 0.06, -24.00)	(0.00, 0.02, -24.00)	(0.00, 0.06, -24.00)	True	True	True	PathComplete	0.00	1
+CANDIDATE	(8.45, 0.04, -24.05)	False	True	(8.45, 0.04, -24.05)
+PATH	Entrance to candidate (8.45, 0.04, -24.05)	(0.00, 0.02, -24.00)	(8.45, 0.04, -24.05)	True	True	True	PathComplete	8.45	2
+CANDIDATE	(7.90, 0.04, -21.40)	False	True	(7.90, 0.04, -21.40)
+PATH	Entrance to candidate (7.90, 0.04, -21.40)	(0.00, 0.02, -24.00)	(7.90, 0.04, -21.40)	True	True	True	PathComplete	8.32	2
+CANDIDATE	(9.00, 0.04, -21.40)	False	True	(9.00, 0.04, -21.40)
+PATH	Entrance to candidate (9.00, 0.04, -21.40)	(0.00, 0.02, -24.00)	(9.00, 0.04, -21.40)	True	True	True	PathComplete	9.37	2
+CANDIDATE	(8.45, 0.04, -22.50)	False	True	(8.45, 0.04, -22.50)
+PATH	Entrance to candidate (8.45, 0.04, -22.50)	(0.00, 0.02, -24.00)	(8.45, 0.04, -22.50)	True	True	True	PathComplete	8.58	2
+DIM	Walkable ground	(57.00, 0.90, 66.00)
+PATH	Yard transverse 16	(-9.00, 0.02, 16.00)	(9.00, 0.02, 16.00)	True	True	True	PathComplete	18.00	2
+PATH	Yard transverse 21	(-9.00, 0.02, 21.00)	(9.00, 0.02, 21.00)	True	True	True	PathComplete	18.00	2
+PATH	Yard transverse 26	(-9.00, 0.02, 26.00)	(9.00, 0.02, 26.00)	True	True	True	PathComplete	18.00	2

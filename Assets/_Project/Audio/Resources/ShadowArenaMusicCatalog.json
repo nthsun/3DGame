@@ -1,0 +1,96 @@
+{
+  "baseUrl": "https://opengameart.org/sites/default/files/",
+  "tracks": [
+    {
+      "cue": "Village",
+      "file": "sunny-side-up-source-v1.wav",
+      "title": "Sunny Side up electronic",
+      "artist": "Alex McCulloch / Pro Sensory",
+      "source": "https://opengameart.org/content/sunny-side-up-electronic",
+      "license": "CC0 1.0",
+      "loop": true,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "SunnySideUp_0.wav",
+      "expectedBytes": 19684594,
+      "sha256": "40c09f5c4b035f1697ea2e23a02da083b29d30eb56db3efb072f44d8cff9123d"
+    },
+    {
+      "cue": "Forest",
+      "file": "spooky-enchantment-source-v1.mp3",
+      "title": "Spooky Enchantment",
+      "artist": "Eric Matyas (soundimage.org)",
+      "source": "https://opengameart.org/content/spooky-enchantment-looping",
+      "license": "CC BY 3.0",
+      "loop": true,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "downloadFile": "spooky_enchantment_0.mp3",
+      "expectedBytes": 1160041,
+      "sha256": "8cd2bfa690af61d66f5d71e1034ca4f313b717ed2298d9b6d9d614238086e047"
+    },
+    {
+      "cue": "NormalCombat",
+      "file": "uptempo-atmospheric-source-v1.mp3",
+      "title": "Uptempo atmospheric electronic tune",
+      "artist": "obscure music",
+      "source": "https://opengameart.org/content/uptempo-atmospheric-electronic-tune",
+      "license": "CC0 1.0",
+      "loop": true,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "0e907a4de2c0.mp3",
+      "expectedBytes": 8361396,
+      "sha256": "8931754e94a909a0f8363ae9055bb9d71b6aa34da7c2d0d0f85f4488acbdd522"
+    },
+    {
+      "cue": "BossCombat",
+      "file": "boss-stage-synth-source-v1.ogg",
+      "title": "Boss Stage Synth Track",
+      "artist": "killerfishred",
+      "source": "https://opengameart.org/content/boss-stage-synth-track",
+      "license": "CC0 1.0",
+      "loop": true,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "fight_0.ogg",
+      "expectedBytes": 549448,
+      "sha256": "f7375c61eeb62fbf6d53d54ea1d1c33158d85e20de03c7432bfa066e8edfcd62"
+    },
+    {
+      "cue": "Treasure",
+      "file": "magic-space-source-v1.mp3",
+      "title": "Magic Space",
+      "artist": "CodeManu",
+      "source": "https://opengameart.org/content/magic-space",
+      "license": "CC0 1.0",
+      "loop": false,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "magic%20space.mp3",
+      "expectedBytes": 2196445,
+      "sha256": "4b64e483ed54fd2a35b90c47d79403ac72480116bb7c58c958a2a2e7a568da81"
+    },
+    {
+      "cue": "FinalBoss",
+      "file": "intensity-buffer-source-v1.wav",
+      "title": "Intensity Buffer",
+      "artist": "Alex McCulloch / Pro Sensory",
+      "source": "https://opengameart.org/content/intensity-buffer-electronic",
+      "license": "CC0 1.0",
+      "loop": true,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "Intense.wav",
+      "expectedBytes": 21443082,
+      "sha256": "ef6a908b46bff32e58135d36b80c526425578c62f4ba160fb044c9d678e60554"
+    },
+    {
+      "cue": "Victory",
+      "file": "we-are-prophet-source-v1.mp3",
+      "title": "We Are Prophet",
+      "artist": "TinyWorlds",
+      "source": "https://opengameart.org/content/we-are-prophet-happy-energetic-tune",
+      "license": "CC0 1.0",
+      "loop": false,
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "downloadFile": "bu-offensive-birds.mp3",
+      "expectedBytes": 329760,
+      "sha256": "20ebca3326d5102258732d0c62b97cf9592e252dcaf992edc7b3b4364b476985"
+    }
+  ]
+}

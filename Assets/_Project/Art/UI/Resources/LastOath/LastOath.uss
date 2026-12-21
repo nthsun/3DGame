@@ -1,0 +1,168 @@
+.oath-overlay, .oath-scrim, .oath-shade, .oath-fade, .oath-mission-art {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+.oath-overlay { color: rgb(245, 231, 204); }
+.oath-hidden { visibility: hidden; }
+.oath-shade { -unity-background-scale-mode: stretch-to-fill; }
+.oath-scrim { background-color: rgba(11, 9, 13, .82); }
+.oath-mission-art { -unity-background-scale-mode: scale-and-crop; }
+.oath-side {
+    width: 365px;
+    max-width: 48%;
+    margin-left: 8%;
+    align-self: flex-start;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.oath-logo {
+    font-size: 69px;
+    -unity-font-style: bold;
+    white-space: nowrap;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: rgb(246, 228, 192);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(61, 29, 23);
+}
+.oath-kicker {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: rgb(228, 177, 94);
+    white-space: normal;
+    margin-top: 6px;
+}
+.oath-rule { height: 1px; background-color: rgba(216, 162, 79, .78); margin: 14px 3px; }
+.oath-heading { font-size: 42px; -unity-font-style: bold; white-space: normal; }
+.oath-copy { font-size: 20px; white-space: normal; margin: 4px 3px 14px; }
+.oath-button {
+    min-height: 44px;
+    min-width: 156px;
+    padding-left: 16px;
+    padding-right: 16px;
+    align-self: flex-start;
+    margin-top: 5px;
+    background-color: rgba(21, 15, 18, .92);
+    border-color: rgb(123, 91, 52);
+    border-width: 1px;
+    border-radius: 2px;
+    color: rgb(246, 230, 203);
+    font-size: 20px;
+    transition-property: background-color, border-color;
+    transition-duration: 120ms;
+}
+.oath-primary { background-color: rgb(94, 42, 25); border-color: rgb(224, 173, 92); }
+.oath-button:hover, .oath-button:focus { background-color: rgb(91, 53, 33); border-color: rgb(255, 210, 130); }
+.oath-notice { color: rgb(255, 168, 122); white-space: normal; }
+.oath-letterbox-top, .oath-letterbox-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: rgba(9, 8, 11, .96);
+}
+.oath-letterbox-top { height: 7%; top: 0; }
+.oath-letterbox-bottom { height: 14%; bottom: 0; align-items: center; justify-content: center; }
+.oath-caption { max-width: 64%; white-space: normal; -unity-text-align: middle-center; font-size: 23px; }
+.oath-story-end {
+    position: absolute;
+    top: 12%;
+    align-self: center;
+    padding: 8px 18px;
+    color: rgb(246, 222, 170);
+    background-color: rgba(9, 8, 11, .78);
+    font-size: 20px;
+    max-width: 86%;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+.oath-fade { background-color: rgb(6, 5, 7); }
+#oath-skip { position: absolute; right: 24px; bottom: 20px; min-width: 140px; font-size: 16px; }
+.oath-chapters { width: 780px; max-width: 88%; align-self: center; align-items: center; margin-top: auto; margin-bottom: auto; }
+.oath-cards { flex-direction: row; align-self: stretch; margin: 20px 0; }
+.oath-card { flex: 1; min-width: 0; margin: 0 8px; padding: 5px; border-width: 2px; }
+.oath-card-art { height: 188px; background-color: rgb(19, 15, 23); -unity-background-scale-mode: scale-and-crop; }
+.oath-card-title { font-size: 27px; margin-top: 6px; -unity-text-align: middle-center; }
+.oath-card-subtitle { font-size: 16px; color: rgb(213, 168, 104); -unity-text-align: middle-center; margin-bottom: 6px; }
+.oath-chosen, .oath-chosen:hover { border-color: rgb(255, 198, 94); background-color: rgb(74, 39, 25); }
+.oath-actions { flex-direction: row; justify-content: center; }
+.oath-actions > Button { margin-left: 8px; margin-right: 8px; }
+#scene-audio-controls.oath-audio-expanded {
+    min-width: 240px;
+    padding: 10px;
+}
+.oath-weapon-dock {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    translate: -50% 0;
+    flex-direction: row;
+    justify-content: center;
+}
+.oath-slot {
+    height: 57px;
+    width: 57px;
+    padding: 3px;
+    margin: 0 3px;
+    border-width: 2px;
+    border-color: rgb(105, 79, 51);
+    border-radius: 3px;
+    background-color: rgba(20, 16, 19, .95);
+    transition-property: background-color, border-color;
+    transition-duration: 140ms;
+}
+.oath-slot:hover, .oath-slot:focus { border-color: rgb(202, 151, 77); }
+.oath-slot-image { position: absolute; left: 3px; right: 3px; top: 3px; bottom: 3px; opacity: .62; transition-property: opacity; transition-duration: 140ms; }
+.oath-slot-key {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(15, 11, 14, .95);
+    color: rgb(245, 221, 183);
+    min-width: 15px;
+    margin: 0;
+    -unity-text-align: middle-center;
+    font-size: 11px;
+}
+.oath-slot.oath-equipped { border-color: rgb(255, 193, 88); background-color: rgb(68, 37, 23); }
+.oath-equipped > .oath-slot-image, .oath-slot:hover > .oath-slot-image { opacity: 1; }
+.oath-vitals, .oath-mission-hud {
+    border-width: 1px;
+    border-color: rgba(176, 131, 73, .85);
+    border-radius: 2px;
+}
+.oath-vitals #oath-mana .unity-progress-bar__progress { background-color: rgb(44, 91, 150); }
+.oath-mission-hud #mission-title { color: rgb(248, 205, 128); }
+.oath-webcam {
+    background-color: rgba(20, 16, 17, .95);
+    border-width: 1px;
+    border-color: rgba(176, 131, 73, .85);
+    border-radius: 2px;
+}
+.oath-hud-button, .oath-webcam Button {
+    background-color: rgb(53, 32, 25);
+    color: rgb(246, 230, 203);
+    border-color: rgb(151, 112, 63);
+    border-width: 1px;
+    border-radius: 2px;
+}
+.oath-hud-button:hover, .oath-webcam Button:hover {
+    background-color: rgb(91, 53, 33);
+    border-color: rgb(236, 183, 99);
+}
+
+.oath-weapon-tooltip {
+    position: absolute;
+    align-self: center;
+    bottom: 100%;
+    margin-bottom: 5px;
+    padding: 4px 10px;
+    color: rgb(246, 230, 203);
+    background-color: rgba(20, 16, 17, .95);
+    border-width: 1px;
+    border-color: rgb(151, 112, 63);
+    -unity-text-align: middle-center;
+}

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cf38b16ad95d40559d33a435b63dccb, type: 3}
+  m_Name: ShadowArenaAudio
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Audio.AudioBank
+  mixer: {fileID: 24100000, guid: bf45f5ea1c2194ebe9d07d7b9a57f097, type: 2}
+  effects:
+  - {fileID: 0}
+  - {fileID: 8300000, guid: 29b0b4620ec144c3ab2d88edcc123488, type: 3}
+  - {fileID: 8300000, guid: a3cedd1fb720c4614960266c57e22012, type: 3}
+  - {fileID: 8300000, guid: c301c7e76a89d45b2aa6f291f177cac6, type: 3}
+  - {fileID: 8300000, guid: 95af134a8546c40a6b6184a4bba74c33, type: 3}
+  - {fileID: 8300000, guid: c4fb3987c5da84eea9f6478111efcdf7, type: 3}
+  - {fileID: 8300000, guid: ca4c5cbe8fe7844238a20007ed6f1712, type: 3}
+  - {fileID: 8300000, guid: 24f99872c57e643fe88fac64659ad68e, type: 3}
+  - {fileID: 8300000, guid: f69e23be4d0294187b739118f8252b0d, type: 3}
+  - {fileID: 8300000, guid: 19e804fb08b62446382212bcdfeffacf, type: 3}
+  - {fileID: 8300000, guid: 6a1cf868272e248c595077d1d5388300, type: 3}
+  - {fileID: 8300000, guid: 31d29e9ae9a1540ee8e78356cd98a037, type: 3}
+  - {fileID: 8300000, guid: f735a69498ffe46539d08f4530465769, type: 3}
+  - {fileID: 8300000, guid: 5ad4997d059614815a8283492f2b45e7, type: 3}
+  - {fileID: 8300000, guid: e3321cac13def4362b5aca556013a736, type: 3}
+  - {fileID: 8300000, guid: da2ab89d38d95494fb24997abe1a8035, type: 3}
+  - {fileID: 8300000, guid: ad92980a02aa04666ab7a0c1cc1b3bfe, type: 3}
+  - {fileID: 8300000, guid: 393948f7983764fa18185988058e286f, type: 3}
+  - {fileID: 8300000, guid: 1f236d91e9a27475eb9dad95cd9de355, type: 3}
+  - {fileID: 8300000, guid: f03de3f7fbfc541ea931b5391dfa72d9, type: 3}
+  - {fileID: 8300000, guid: 30e425e0bbcb241ca8355f7d54b8c8af, type: 3}
+  - {fileID: 8300000, guid: 8cf9acf60b8254f5eb6edc9ff82f778a, type: 3}
+  - {fileID: 8300000, guid: ee48df8f61aab443ab52f4e93cf6bb38, type: 3}
+  - {fileID: 8300000, guid: 45f07567695dd4136a3921e29ccd47c0, type: 3}
+  - {fileID: 8300000, guid: c31b90dfc941345449746a2b7ca212a9, type: 3}
+  - {fileID: 8300000, guid: c21123e075ba546328cc32648ffcf5f9, type: 3}
+  - {fileID: 8300000, guid: 658c2a42a606947a5ad2ac5d310a8be7, type: 3}
+  - {fileID: 8300000, guid: c877a77a105544e06b52745eb58594b9, type: 3}
+  - {fileID: 8300000, guid: 19939884c0d244803986c53e054619ff, type: 3}
+  - {fileID: 8300000, guid: be4c3c79b471c46508f3e6dc243b4afc, type: 3}
+  - {fileID: 8300000, guid: 65a15f8ee89e34067a2bee6cf8e17eca, type: 3}
+  - {fileID: 8300000, guid: a5bbcb2044235481090b9c79c832f834, type: 3}
+  - {fileID: 8300000, guid: 9fbf5b6e724e44d7aa121c6b453fdc50, type: 3}
+  - {fileID: 8300000, guid: 16a72223d79824a7ab14d1784a4b2e37, type: 3}
+  - {fileID: 8300000, guid: 11918a5d847e845f3a5bf1e91383c861, type: 3}
+  - {fileID: 8300000, guid: 9efe8754c45d4498f807ed63bf9c076f, type: 3}
+  - {fileID: 8300000, guid: 4afde47a7bbae438dbf0b412f3a00b7d, type: 3}
+  - {fileID: 8300000, guid: bd39af7ba4adf42939788c56f85da83d, type: 3}
+  villageMusic: {fileID: 8300000, guid: d3624f12d57804f4bb71f190902d48fa, type: 3}
+  forestMusic: {fileID: 8300000, guid: 7adcfb43d3f6a453ca3b6ef349edbfbe, type: 3}
+  villageAmbience: {fileID: 8300000, guid: 8357000ece8b14788a4c2c62888fb0b9, type: 3}
+  forestAmbience: {fileID: 8300000, guid: 9e6a432b713d141fbb86cd0c6a3ab5ba, type: 3}

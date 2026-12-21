@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41de5dcf28c664b4281edf33afb6b4f0, type: 3}
+  m_Name: Corrupted_Rush
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Boss.BossAttackDefinition
+  displayName: Corrupted rush
+  animatorState: Rush
+  clip: {fileID: -5691987171044860581, guid: ded89f63a88e84a2a957863de030c173, type: 3}
+  clipContact: 0.37
+  damage: 31
+  range: 2.42
+  verticalReach: 1.6
+  halfAngle: 61
+  windup: 0.68
+  activeTime: 0.19
+  recovery: 0.66
+  knockback: 2.55
+  lungeSpeed: 9
+  engageBonus: 1.35
+  warningColor: {r: 0.84, g: 0.38, b: 1, a: 1}

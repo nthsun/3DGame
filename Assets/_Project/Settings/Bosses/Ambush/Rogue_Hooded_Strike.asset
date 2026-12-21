@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41de5dcf28c664b4281edf33afb6b4f0, type: 3}
+  m_Name: Rogue_Hooded_Strike
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Boss.BossAttackDefinition
+  displayName: "Ki\u1EBFm Kh\xE1ch \xC1o Tr\xF9m"
+  animatorState: Attack
+  clip: {fileID: 7624655660056751624, guid: 6277d58442d2c409b90cc90c0e4d92d4, type: 3}
+  clipContact: 0.43
+  damage: 21
+  range: 1.68
+  verticalReach: 1.38
+  halfAngle: 54
+  windup: 0.43
+  activeTime: 0.16
+  recovery: 0.57
+  knockback: 1.15
+  lungeSpeed: 0
+  engageBonus: 0
+  warningColor: {r: 0.99, g: 0.43, b: 0.17, a: 1}

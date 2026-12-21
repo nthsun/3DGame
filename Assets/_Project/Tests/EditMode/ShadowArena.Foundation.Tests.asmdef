@@ -1,0 +1,13 @@
+{
+    "name": "ShadowArena.Foundation.Tests",
+    "rootNamespace": "ShadowArena.Tests",
+    "references": [
+        "ShadowArena.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

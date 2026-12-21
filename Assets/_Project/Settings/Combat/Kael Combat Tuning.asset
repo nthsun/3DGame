@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4084ae74d8a482781cd4f7231e19e1e, type: 3}
+  m_Name: Kael Combat Tuning
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Combat.CombatTuning
+  blockReduction: 0.7
+  guardFacingDot: 0.2
+  blockMovement: 0.45
+  guardPose: 0.45
+  parryWindow: 0.18
+  parryCooldown: 0.75
+  dodgeInvulnerabilityStart: 0.03
+  dodgeInvulnerabilityDuration: 0.22
+  hitStun: 0.38
+  knockbackDeceleration: 14

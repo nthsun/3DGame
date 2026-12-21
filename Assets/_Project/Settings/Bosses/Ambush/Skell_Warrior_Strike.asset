@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41de5dcf28c664b4281edf33afb6b4f0, type: 3}
+  m_Name: Skell_Warrior_Strike
+  m_EditorClassIdentifier: ShadowArena.Runtime::ShadowArena.Boss.BossAttackDefinition
+  displayName: "V\u1EC7 Binh C\u1ED1t Gi\xE1p"
+  animatorState: Attack
+  clip: {fileID: 7400000, guid: b6b824bfbb9ec4b73bc429f906197698, type: 2}
+  clipContact: 0.43
+  damage: 16
+  range: 1.58
+  verticalReach: 1.2
+  halfAngle: 62
+  windup: 0.42
+  activeTime: 0.12
+  recovery: 0.55
+  knockback: 0.65
+  lungeSpeed: 0
+  engageBonus: 0
+  warningColor: {r: 1, g: 0.33, b: 0.12, a: 1}

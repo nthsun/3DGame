@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SHADOW ARENA · Danh mục môi trường</title>
+<style>
+:root{color-scheme:dark;--bg:#121114;--panel:#1a191d;--border:#39343a;--ink:#f3eee7;--muted:#c5bcb4;--accent:#deb484;--accent2:#91bbb5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.24em}a:hover{color:#fff0d5}:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+main,.mast{max-width:1380px;margin:auto;padding-inline:clamp(16px,4vw,60px)}.mast{padding-top:56px;padding-bottom:26px}
+.overline{margin:0;color:var(--accent);font-size:.8rem;letter-spacing:.2em;font-weight:700}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.09}
+h1{font-size:clamp(2.5rem,6vw,5.1rem);margin:.22em 0 .26em}h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:.44em}
+h3{font-size:1.12rem;line-height:1.3;margin-bottom:.38em}
+.intro{color:var(--muted);max-width:930px}.nav{display:flex;gap:.45rem 1.25rem;flex-wrap:wrap;margin-top:1.55rem}.nav a{font-weight:650;font-size:.92rem}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:.65rem 1rem;border-block:1px solid var(--border);padding:1rem 0}
+.controls label{display:grid;gap:4px;font-weight:600;font-size:.84rem}.controls input,.controls select,button{border:1px solid #5c5155;background:var(--panel);color:var(--ink);border-radius:4px;padding:.58rem .7rem;font:inherit}
+.controls input{min-width:min(280px,75vw)}button{cursor:pointer}button:hover{border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;color:var(--muted);font-size:.82rem;margin-top:1rem}
+.chip{display:inline-grid;place-items:center;color:var(--accent);background:#292128;border:1px solid #45363d;min-width:1.55em;border-radius:3px;line-height:1.52;font-size:.78rem;font-weight:700;padding:0 .17em}
+.legend .chip{margin-right:.2em}.area{padding:2rem 0 2.65rem;border-bottom:1px solid var(--border);scroll-margin-top:1rem}
+.area-title{display:grid;grid-template-columns:1fr 1.2fr;gap:1.5rem;align-items:end}.area-title h2 span{display:block;font:600 .94rem/1.6 system-ui,sans-serif;color:var(--accent2);margin-top:.38em}
+.area-title p{color:var(--muted);margin-bottom:1.1em}.priority{color:var(--ink);max-width:1020px;padding:.6rem .8rem;border-left:2px solid var(--accent);background:#1d181a;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.card{overflow:hidden;border:1px solid var(--border);border-radius:7px;background:var(--panel)}
+.visual{display:grid;position:relative;aspect-ratio:16/9;background:#211c24;text-decoration:none;place-items:center}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.visual img[hidden]{display:none}
+.card-body{padding:.88rem .9rem 1rem}.row{display:flex;justify-content:space-between;gap:.55rem;align-items:start}
+.source{color:var(--muted);font-size:.77rem;margin:0 0 .42rem}.chips{display:flex;gap:3px}.role{font-size:.9rem;color:var(--accent2);margin-bottom:.52rem}
+.price{font-weight:680;color:var(--accent);font-size:.89rem;margin-bottom:.65rem}
+.specs{font-size:.83rem;margin:.5rem 0 .9rem}.specs>div{display:grid;grid-template-columns:minmax(80px,31%) 1fr;gap:.5rem;padding:.31rem 0;border-bottom:1px solid #322d33}
+dt{font-weight:650}dd{margin:0;color:var(--muted)}.fit,details>p{font-size:.89rem;color:#e1d8cf}
+details{border-top:1px solid var(--border);padding:.58rem 0 .5rem}summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.6rem;font-size:.83rem}
+.actions a{font-weight:600}.pin{cursor:pointer;display:flex;align-items:center;gap:.35em}.pin input{accent-color:#d6a474}
+#compare{margin-top:1rem;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:.85rem}
+.compare-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.compare-head h2{font:700 1.03rem system-ui,sans-serif;margin:0}
+.table-wrap{overflow:auto;margin-top:.6rem}table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{padding:.5rem;border-bottom:1px solid var(--border);min-width:150px;text-align:left;vertical-align:top}
+tbody th{min-width:105px;font-weight:650}.combos,.references{padding:2.2rem 0}.combo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.combo-grid article{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:1rem}.combo-grid p,.references p{margin-bottom:0;color:var(--muted)}
+.sr-only{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}#feedback{color:var(--muted);font-size:.85rem;margin:0}
+[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.mast{padding-top:32px}.area-title,.grid,.combo-grid{grid-template-columns:1fr}.area-title{gap:0}.controls input{width:100%}}
+</style>
+</head>
+<body>
+<header class="mast">
+<p class="overline">SHADOW ARENA</p>
+<h1>Danh mục môi trường</h1>
+<p class="intro">Đối chiếu ngày 12/12/2026 với dự án Unity 6000.6.11f1, URP 17.6.0, mục tiêu Windows PC. Khả năng tương thích bên dưới dựa trên công bố của tác giả hoặc bảng pipeline của Store. CHƯA XÁC MINH đánh dấu dữ liệu chưa có bằng chứng đủ rõ. Các gói chưa được import hoặc đo hiệu năng trong SHADOW ARENA. Ảnh do tác giả hoặc marketplace công bố, tải từ URL gốc khi mở catalog, cần kết nối mạng. Giá lấy từ trang công khai tại thời điểm khảo sát, theo USD hoặc VND như nguồn hiển thị. Thuế, khuyến mãi và giá checkout có thể thay đổi.</p>
+<nav class="nav" aria-label="Đi tới khu vực"><a href="#AshenVillage">AshenVillage</a><a href="#WhisperingForest">WhisperingForest</a><a href="#HollowCatacombs">HollowCatacombs</a><a href="#EmberFortress">EmberFortress</a><a href="#ShadowRealm">ShadowRealm</a><a href="#phoi-bo">Phối bộ</a></nav>
+</header>
+<main>
+<div class="controls" aria-label="Bộ lọc">
+  <label>Tìm asset<input id="find" type="search" placeholder="Tên, tác giả, URP…"></label>
+  <label>Khu vực<select id="filter-region"><option value="">Tất cả khu vực</option><option value="AshenVillage">AshenVillage</option><option value="WhisperingForest">WhisperingForest</option><option value="HollowCatacombs">HollowCatacombs</option><option value="EmberFortress">EmberFortress</option><option value="ShadowRealm">ShadowRealm</option></select></label>
+  <label>Nhóm<select id="filter-group"><option value="">Tất cả nhóm</option><option value="A">A · Miễn phí hoặc có tier miễn phí</option><option value="B">B · Trả phí hoặc có tier trả phí</option><option value="C">C · Bộ môi trường làm nền</option><option value="D">D · Tài nguyên bổ sung</option></select></label>
+  <p id="feedback" role="status"></p>
+</div>
+<div class="legend" aria-label="Ý nghĩa các nhóm"><span><b class="chip">A</b> Miễn phí hoặc có tier miễn phí</span><span><b class="chip">B</b> Trả phí hoặc có tier trả phí</span><span><b class="chip">C</b> Bộ môi trường làm nền</span><span><b class="chip">D</b> Tài nguyên bổ sung</span></div>
+<section id="compare" aria-label="So sánh asset" hidden>
+ <div class="compare-head"><h2>So sánh asset đã ghim</h2><button id="clear" type="button">Bỏ chọn</button></div>
+ <div class="table-wrap"><table id="comparison"></table></div>
+</section>
+<p id="empty" hidden>Không tìm thấy asset phù hợp với bộ lọc.</p>
+
+<section class="area" id="AshenVillage" data-area="AshenVillage">
+<header class="area-title"><h2>AshenVillage<span>Làng bỏ hoang</span></h2><p>Rời đường chính qua một cổng gỗ, nhìn thấy tháp canh ở xa rồi đi vào quảng trường có đèn lửa và xe bỏ lại. Phân lớp mái nhà, hàng rào, bụi thấp và rừng ở đường chân trời.</p></header>
+<p class="priority">Xem Exterior Pack và Viking cạnh nhau trước. So một đoạn đường hẹp có mái, một quảng trường và cảm giác khi Kael bước vào đêm. MegaKit là con đường modular nhẹ chi phí.</p>
+<div class="grid">
+<article class="card" id="asset-exterior" data-id="exterior" data-region="AshenVillage" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/025eb1e5-c62e-4366-9ffe-3d66dc096d8b_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Medieval Village - Stylized Exterior Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/025eb1e5-c62e-4366-9ffe-3d66dc096d8b_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Medieval Village - Stylized Exterior Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · npcslayer0928</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Medieval Village - Stylized Exterior Pack</h3>
+    <p class="role">Nền stylized gần nhất với nhân vật hiện tại</p>
+    <p class="price">24,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.6.5f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP gốc · chọn bản URP</dd></div></dl>
+    <p class="fit">Tỷ lệ, hình khối và bảng màu dễ đồng bộ với Kael. Dùng tháp canh hoặc cổng đá làm điểm định hướng, hạ độ bão hòa mái, để lửa là điểm màu ấm. Listing còn mô tả số lượng thấp hơn ở đoạn cũ. Tác giả công bố dùng AI hỗ trợ.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>FBX, nhà gỗ, tháp, chợ, xe và hàng rào</dd></div><div><dt>Texture</dt><dd>Atlas màu, foliage, emission</dd></div><div><dt>Material</dt><dd>URP Lit, shader gió và đèn</dd></div><div><dt>Prefab</dt><dd>Có · 391 theo phần kỹ thuật</dd></div><div><dt>Demo scene</dt><dd>Có · 6 theo phần kỹ thuật</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/medieval-village-stylized-exterior-pack-421084" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="exterior"> So sánh<span class="sr-only"> Medieval Village - Stylized Exterior Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-viking" data-id="viking" data-region="AshenVillage" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/16b1cae7-7c25-4ac5-89d0-747bb98cca3e_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Medieval Viking Dark Village Environment">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/16b1cae7-7c25-4ac5-89d0-747bb98cca3e_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Medieval Viking Dark Village Environment">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · BEFOUR STUDIOS</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Medieval Viking Dark Village Environment</h3>
+    <p class="role">Nền điện ảnh, chi tiết cao</p>
+    <p class="price">59,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH · bảng ở 2021.3.6f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>Có bản URP riêng · chọn demo URP, không cần chuyển HDRP</dd></div></dl>
+    <p class="fit">Mạnh về mái nhà, lửa và lớp không khí. Nội thất nhà để trống sẵn cho bố trí. Ưu tiên nhánh bán hiện thực, dự trù cân lại vật liệu và chi tiết nhân vật.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>276 mesh, kiến trúc gỗ, hàng rào, thùng, đuốc</dd></div><div><dt>Texture</dt><dd>58, từ 2K đến 8K</dd></div><div><dt>Material</dt><dd>23 material, shader dùng cho URP và HDRP theo hãng</dd></div><div><dt>Prefab</dt><dd>CHƯA XÁC MINH số và danh sách prefab</dd></div><div><dt>Demo scene</dt><dd>Có · demo/overview và bản demo theo pipeline</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/medieval-viking-dark-village-environment-267549" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="viking"> So sánh<span class="sr-only"> Medieval Viking Dark Village Environment</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-mega" data-id="mega" data-region="AshenVillage" data-groups="ABC">
+  <a class="visual" href="https://img.itch.zone/aW1nLzI0MzM2NTQyLmpwZw==/original/60QpPq.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Medieval Village MegaKit">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://img.itch.zone/aW1nLzI0MzM2NTQyLmpwZw==/original/60QpPq.jpg" alt="Ảnh do nhà phát hành công bố của Medieval Village MegaKit">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">itch.io · Quaternius</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Medieval Village MegaKit</h3>
+    <p class="role">Nền modular miễn phí một phần</p>
+    <p class="price">Standard miễn phí theo mức tự chọn · Pro từ 9,99 USD · Source từ 14,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH phiên bản Unity 6 cụ thể · Source công bố 2022.3.4</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP có trong Source · Standard/Pro dùng file model và tự gán shader URP</dd></div></dl>
+    <p class="fit">Vách có mặt trong và ngoài, thuận tiện làm lối xuyên nhà. Đồng bộ tốt với đá/cây Quaternius. Để dành tông tối cho chân tường và nội thất, giữ đường đi đủ sáng.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>FBX, OBJ, glTF · 300+ ở bộ đầy đủ, Standard chỉ một phần</dd></div><div><dt>Texture</dt><dd>Có texture</dd></div><div><dt>Material</dt><dd>Source có shader đổi độ cũ/màu và collider</dd></div><div><dt>Prefab</dt><dd>Source có triển khai Unity · số prefab CHƯA XÁC MINH</dd></div><div><dt>Demo scene</dt><dd>CHƯA XÁC MINH demo Unity trong từng tier</dd></div></dl>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>. Cho phép dùng thương mại và sửa. Không bắt buộc ghi công.</p>
+    </details>
+    <div class="actions"><a href="https://quaternius.itch.io/medieval-village-megakit" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="mega"> So sánh<span class="sr-only"> Medieval Village MegaKit</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-fabvillage" data-id="fabvillage" data-region="AshenVillage" data-groups="BC">
+  <a class="visual" href="https://media.fab.com/image_previews/gallery_images/cb352bd1-80d6-4739-a73b-5408de5ee121/dd15ddee-75e2-4c03-b8c3-3d2853c8e2c7.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Modular Medieval Village Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://media.fab.com/image_previews/gallery_images/cb352bd1-80d6-4739-a73b-5408de5ee121/dd15ddee-75e2-4c03-b8c3-3d2853c8e2c7.jpg" alt="Ảnh do nhà phát hành công bố của Modular Medieval Village Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Fab · MurryLabs</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Modular Medieval Village Pack</h3>
+    <p class="role">Tham chiếu hình ảnh UE5</p>
+    <p class="price">Personal 2.087.800 ₫ · Professional 5.219.892 ₫</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Không · listing chỉ có Unreal Engine</dd></div><div><dt>URP / chuyển đổi</dt><dd>Không có URP · UE5/Nanite/Lumen; cần xuất hình học hợp lệ và dựng lại hệ thống, chi tiết xuất CHƯA XÁC MINH</dd></div></dl>
+    <p class="fit">Ảnh bố cục làng và ánh sáng rất hợp để tham khảo. Chi phí chuyển đổi cao, giữ ở vai trò tham chiếu trong danh sách hiện tại.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>310+ mesh, 14 bố cục nhà đã ráp trong UE</dd></div><div><dt>Texture</dt><dd>Có landscape 5 lớp · tổng texture CHƯA XÁC MINH</dd></div><div><dt>Material</dt><dd>7 material liền mạch, vật liệu landscape UE</dd></div><div><dt>Prefab</dt><dd>Unity không có · layout nhà có trong UE</dd></div><div><dt>Demo scene</dt><dd>Có hai map UE</dd></div></dl>
+      <p><a href="https://www.fab.com/eula" target="_blank" rel="noopener noreferrer">Fab Standard License</a>. Cho phép dùng thương mại trong game và chỉnh sửa để tích hợp. Personal và Professional có cùng phạm vi quyền, giá và điều kiện chọn tier khác nhau.</p>
+    </details>
+    <div class="actions"><a href="https://www.fab.com/listings/dcb7d522-26ff-4f94-81e9-e1be705db277" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="fabvillage"> So sánh<span class="sr-only"> Modular Medieval Village Pack</span></label>
+    </div>
+  </div>
+</article></div>
+</section>
+<section class="area" id="WhisperingForest" data-area="WhisperingForest">
+<header class="area-title"><h2>WhisperingForest<span>Rừng thì thầm</span></h2><p>Mở bằng tán cây thấp và đường đá ẩm. Tách thân cây, sương nền và dây rễ ra ba lớp. Một gốc cây xoắn hoặc nhà nguyện đổ nát làm điểm nhìn khi Kael xoay camera.</p></header>
+<p class="priority">Mở Dark Fantasy Forest &amp; Ruins trước. Sau đó so cây gãy của Dead Tree Pack và đá/bụi Nature MegaKit. Dùng ảnh đầm lầy Etherion để tham khảo ánh sáng và mật độ sương.</p>
+<div class="grid">
+<article class="card" id="asset-darkforest" data-id="darkforest" data-region="WhisperingForest" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/c676acd4-4b2c-48f9-b805-9d31775109b2_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Dark Fantasy Forest &amp; Ruins - Low Poly Stylized Environment">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/c676acd4-4b2c-48f9-b805-9d31775109b2_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Dark Fantasy Forest &amp; Ruins - Low Poly Stylized Environment">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · UnicornWay</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Dark Fantasy Forest &amp; Ruins - Low Poly Stylized Environment</h3>
+    <p class="role">Nền Dark Fantasy URP sát chủ đề nhất</p>
+    <p class="price">14,99 USD khuyến mãi · giá niêm yết 29,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.3.22f1, hãng ghi 6000.3 trở lên</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP 17.3+ gốc · sương mặt đất cần Full Screen Pass Renderer Feature của gói</dd></div></dl>
+    <p class="fit">Có sương, cây phát sáng và đuốc để dẫn mắt. Dùng gốc cây và đá silhouette lớn trước, hạn chế dày đặc trong vùng đánh. Hãng ghi không có LOD và có sử dụng công cụ AI.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>139 mesh, rừng chết, nhà thờ, bàn tế, phế tích</dd></div><div><dt>Texture</dt><dd>9 texture hỗ trợ, mesh dùng vertex color</dd></div><div><dt>Material</dt><dd>20 material, có material vertex color; không có PBR map cho mesh</dd></div><div><dt>Prefab</dt><dd>160, gồm 5 prefab VFX</dd></div><div><dt>Demo scene</dt><dd>Có · demo 170 × 170 m và overview</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/dark-fantasy-forest-ruins-low-poly-stylized-environment-432248" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="darkforest"> So sánh<span class="sr-only"> Dark Fantasy Forest &amp; Ruins - Low Poly Stylized Environment</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-deadtrees" data-id="deadtrees" data-region="WhisperingForest" data-groups="BD">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/a7c8abdc-f12c-419b-9236-6fda2d5ee0ab_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Dead Tree Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/a7c8abdc-f12c-419b-9236-6fda2d5ee0ab_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Dead Tree Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · Jesse Mario</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Dead Tree Pack</h3>
+    <p class="role">Thân xoắn, rễ trồi và cây đổ bổ sung</p>
+    <p class="price">26,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 · bảng ở 2021.3.15f1c1</dd></div><div><dt>URP / chuyển đổi</dt><dd>Có URP/Lit cho asset · demo dựng bằng HDRP nên cần dựng lại lighting/scene theo URP nếu muốn tái tạo</dd></div></dl>
+    <p class="fit">Tốt cho rễ lớn và điểm nhấn sống động trong nhánh bán hiện thực. Dùng vài cây chủ đạo ở xa nếu phối với rừng vertex color; vỏ PBR chi tiết dễ lệch khi đứng cạnh cây low-poly.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>59 mẫu cây chết; phần kỹ thuật liệt kê 72 mesh</dd></div><div><dt>Texture</dt><dd>124 texture PBR, 512–2048 px</dd></div><div><dt>Material</dt><dd>41 material theo listing, gồm URP/Lit</dd></div><div><dt>Prefab</dt><dd>Có · LOD0–2 theo hãng</dd></div><div><dt>Demo scene</dt><dd>Có · HDRP</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/vegetation/trees/dead-tree-pack-239578" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="deadtrees"> So sánh<span class="sr-only"> Dead Tree Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-nature" data-id="nature" data-region="WhisperingForest" data-groups="ABD">
+  <a class="visual" href="https://img.itch.zone/aW1hZ2UvMjg2MjIxNC8xNzEwOTU4Ny5wbmc=/original/R7DE6B.png" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Stylized Nature MegaKit">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://img.itch.zone/aW1hZ2UvMjg2MjIxNC8xNzEwOTU4Ny5wbmc=/original/R7DE6B.png" alt="Ảnh do nhà phát hành công bố của Stylized Nature MegaKit">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">itch.io · Quaternius</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Stylized Nature MegaKit</h3>
+    <p class="role">Đá, bụi và thảm thực vật bổ sung</p>
+    <p class="price">Standard miễn phí theo mức tự chọn · Pro từ 9,99 USD · Source từ 14,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 cụ thể · Source công bố 2022.3.3</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP ở tier Source · Standard/Pro gán shader URP khi import model</dd></div></dl>
+    <p class="fit">Giữ đá, rễ và bụi nền. Bảng màu Ghibli cần giảm bão hòa trước khi đặt cạnh nhà thờ và rừng chết; cây sáng chỉ nên dùng ở cửa rừng.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>116 mẫu theo trang sản phẩm, FBX/OBJ/glTF; số lượng tùy tier</dd></div><div><dt>Texture</dt><dd>Có · các model có texture theo hãng</dd></div><div><dt>Material</dt><dd>Shader stylized có trong Source</dd></div><div><dt>Prefab</dt><dd>Source có triển khai Unity · số prefab CHƯA XÁC MINH</dd></div><div><dt>Demo scene</dt><dd>CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>. Cho phép dùng thương mại và sửa. Không bắt buộc ghi công.</p>
+    </details>
+    <div class="actions"><a href="https://quaternius.itch.io/stylized-nature-megakit" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="nature"> So sánh<span class="sr-only"> Stylized Nature MegaKit</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-fabforest" data-id="fabforest" data-region="WhisperingForest" data-groups="BC">
+  <a class="visual" href="https://media.fab.com/image_previews/gallery_images/8d9e7fea-6647-4d1b-8330-66743ef77343/6cb9036a-b2ec-4eac-a345-297b54345674.png" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Fantasy Forest">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://media.fab.com/image_previews/gallery_images/8d9e7fea-6647-4d1b-8330-66743ef77343/6cb9036a-b2ec-4eac-a345-297b54345674.png" alt="Ảnh do nhà phát hành công bố của Fantasy Forest">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Fab · Etherion Designs</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Fantasy Forest</h3>
+    <p class="role">Tham chiếu ánh sáng đầm lầy</p>
+    <p class="price">Personal 2.609.815 ₫ · Professional 2.870.823 ₫</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Không có bản Unity trên listing này</dd></div><div><dt>URP / chuyển đổi</dt><dd>Không có URP · gói chỉ UE; foliage, material và hiệu ứng phải dựng lại nếu làm bản chuyển</dd></div></dl>
+    <p class="fit">Tham khảo cách tách sương lạnh khỏi đèn chỉ đường và dùng nấm phát sáng ở cuối tầm nhìn. Bản Fab này chỉ nên dùng so sánh hình ảnh.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>Cây, thực vật, nấm phát sáng, thực vật đầm lầy</dd></div><div><dt>Texture</dt><dd>Tác giả nêu texture tối thiểu 4096 × 4096</dd></div><div><dt>Material</dt><dd>Material UE, hiệu ứng và hệ thống UE</dd></div><div><dt>Prefab</dt><dd>Unity không có · asset/Blueprint của UE</dd></div><div><dt>Demo scene</dt><dd>Có hai level UE · Peaceful Forest và Scary Swamp</dd></div></dl>
+      <p><a href="https://www.fab.com/eula" target="_blank" rel="noopener noreferrer">Fab Standard License</a>. Cho phép dùng thương mại trong game và chỉnh sửa để tích hợp. Personal và Professional có cùng phạm vi quyền, giá và điều kiện chọn tier khác nhau.</p>
+    </details>
+    <div class="actions"><a href="https://www.fab.com/listings/cc30441e-6153-4260-a730-4406209f3fd7" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="fabforest"> So sánh<span class="sr-only"> Fantasy Forest</span></label>
+    </div>
+  </div>
+</article></div>
+</section>
+<section class="area" id="HollowCatacombs" data-area="HollowCatacombs">
+<header class="area-title"><h2>HollowCatacombs<span>Hầm mộ cổ</span></h2><p>Dùng trục mái vòm để dẫn mắt đến đại sảnh phán xét, đặt quách và hốc đèn ở rìa lối đi. Ánh sáng nền thấp, mép bậc và vùng chiến đấu giữ đủ tương phản.</p></header>
+<p class="priority">Xem The Crypts và Gothic Dungeon Environment để chọn mật độ chi tiết. KayKit là phương án CC0 cho bố cục hoặc nhánh low-poly xuyên suốt.</p>
+<div class="grid">
+<article class="card" id="asset-crypts" data-id="crypts" data-region="HollowCatacombs" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/5c9aefa7-b185-46bb-91ed-287c4d641c9e_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của The Crypts - Stylized Dungeon Asset Pack URP">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/5c9aefa7-b185-46bb-91ed-287c4d641c9e_scaled.jpg" alt="Ảnh do nhà phát hành công bố của The Crypts - Stylized Dungeon Asset Pack URP">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · CaliberUk</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>The Crypts - Stylized Dungeon Asset Pack URP</h3>
+    <p class="role">Nền third-person sát yêu cầu nhất</p>
+    <p class="price">4,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.2.14f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP gốc · decal cần Decal Renderer Feature</dd></div></dl>
+    <p class="fit">Trang sản phẩm nhắm camera góc nhìn thứ ba và nhân vật cỡ 2 m. Dùng đại sảnh làm mốc, ưu tiên mô-đun tường và sàn trước hệ tương tác demo.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>468 mesh, đại sảnh, hố chôn và đạo cụ</dd></div><div><dt>Texture</dt><dd>98 texture</dd></div><div><dt>Material</dt><dd>44 material, Shader Graph</dd></div><div><dt>Prefab</dt><dd>694</dd></div><div><dt>Demo scene</dt><dd>Có · showcase và scene tham chiếu prefab, có demo Unity Play</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA · Extension Asset</a>. Cho phép dùng trong game thương mại theo EULA. Listing ghi Extension Asset, áp dụng giấy phép theo ghế sử dụng.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/dungeons/the-crypts-stylized-dungeon-asset-pack-urp-370136" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="crypts"> So sánh<span class="sr-only"> The Crypts - Stylized Dungeon Asset Pack URP</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-abbey" data-id="abbey" data-region="HollowCatacombs" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/key-image/93325baf-75cc-40a0-bc79-5962335d0270.jpg?v=1" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Gothic Dungeon Environment">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/key-image/93325baf-75cc-40a0-bc79-5962335d0270.jpg?v=1" alt="Ảnh do nhà phát hành công bố của Gothic Dungeon Environment">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · Tuffpolygon</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Gothic Dungeon Environment</h3>
+    <p class="role">Nền Gothic bán hiện thực</p>
+    <p class="price">29,50 USD khuyến mãi · giá niêm yết 59 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.3.26f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP 17.3 · demo Deferred, có shader nước và đá ẩm riêng</dd></div></dl>
+    <p class="fit">Cùng mã 208983 có tiêu đề Flooded Gothic Abbey Environment ở trang cũ. Cột vòm, đá ướt và mộ có chiều sâu rõ; demo có nhiều vật thể, nên tách một cụm hầm mộ để đánh giá hiệu năng trước khi dùng cả map.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>Kiến trúc tu viện, hầm, thư viện và quách</dd></div><div><dt>Texture</dt><dd>218 texture theo phần kỹ thuật</dd></div><div><dt>Material</dt><dd>Material PBR và shader riêng</dd></div><div><dt>Prefab</dt><dd>Khoảng 440 prefab theo phần kỹ thuật</dd></div><div><dt>Demo scene</dt><dd>Có · 4 với biến thể sáng tối</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/gothic-dungeon-environment-208983" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="abbey"> So sánh<span class="sr-only"> Gothic Dungeon Environment</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-kay" data-id="kay" data-region="HollowCatacombs" data-groups="ABC">
+  <a class="visual" href="https://img.itch.zone/aW1hZ2UvMTkxNTc0OC8yODUyOTczNS5wbmc=/original/q%2FBIjF.png" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của KayKit - Dungeon Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://img.itch.zone/aW1hZ2UvMTkxNTc0OC8yODUyOTczNS5wbmc=/original/q%2FBIjF.png" alt="Ảnh do nhà phát hành công bố của KayKit - Dungeon Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">itch.io / GitHub chính chủ · Kay Lousberg (KayKit)</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>KayKit - Dungeon Pack</h3>
+    <p class="role">Nền modular nhẹ và dễ bố trí</p>
+    <p class="price">Free 0 USD · Extra từ 7,95 USD · Source từ 11,95 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 cụ thể · có FBX đã chỉnh scale/orientation cho Unity</dd></div><div><dt>URP / chuyển đổi</dt><dd>Model/atlas trung tính · tạo material URP, không có cảnh URP gốc được công bố</dd></div></dl>
+    <p class="fit">Khớp hình khối nhân vật low-poly và thích hợp thử bố cục nhanh. Xây depth bằng vòm lặp, quách và đuốc thưa; cần chỉnh màu để bớt cảm giác hầm ngục tươi sáng.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>200+ module và props, FBX, glTF, OBJ</dd></div><div><dt>Texture</dt><dd>Atlas màu 1024 × 1024</dd></div><div><dt>Material</dt><dd>Có atlas để tạo material · material Unity CHƯA XÁC MINH</dd></div><div><dt>Prefab</dt><dd>Prefab Unity CHƯA XÁC MINH</dd></div><div><dt>Demo scene</dt><dd>Demo Unity CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>. Cho phép dùng thương mại và sửa. Không bắt buộc ghi công.</p>
+    </details>
+    <div class="actions"><a href="https://kaylousberg.itch.io/kaykit-dungeon-pack" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="kay"> So sánh<span class="sr-only"> KayKit - Dungeon Pack</span></label>
+    </div>
+  </div>
+</article></div>
+</section>
+<section class="area" id="EmberFortress" data-area="EmberFortress">
+<header class="area-title"><h2>EmberFortress<span>Pháo đài tro lửa</span></h2><p>Giữ đường đi và sân chiến đấu bằng đá nguội. Dùng dung nham ở khe sâu ngoài tuyến chạy, đèn đỏ thấp và tháp gãy làm silhouette từ xa.</p></header>
+<p class="priority">Xem Gothic Horror Castle làm khối kiến trúc, ghép vòm gãy của Neo Star và chất đá núi lửa cancap. Castle Kit là lối đi miễn phí khi cả thế giới theo low-poly.</p>
+<div class="grid">
+<article class="card" id="asset-gothic" data-id="gothic" data-region="EmberFortress" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/2dfaedaa-0145-4152-bdce-44981b86361d_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Gothic Horror Castle – Modular Kit URP">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/2dfaedaa-0145-4152-bdce-44981b86361d_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Gothic Horror Castle – Modular Kit URP">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · AZIZ 3D ART</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Gothic Horror Castle – Modular Kit URP</h3>
+    <p class="role">Nền pháo đài có cảnh hoàn chỉnh</p>
+    <p class="price">19,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.6.0f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP 17 gốc · decal cần renderer feature</dd></div></dl>
+    <p class="fit">Lâu đài trên mỏm đá, cổng sắt và tháp tạo dáng rõ. Kiểm tra hành lang, cầu thang bằng camera Kael trước khi dùng nội thất. Hãng công bố dùng AI hỗ trợ quy trình.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>159 module kiến trúc và 75 props, tháp, cầu thang, cổng</dd></div><div><dt>Texture</dt><dd>PBR 2K</dd></div><div><dt>Material</dt><dd>102 material, shader đá cũ URP riêng</dd></div><div><dt>Prefab</dt><dd>Có · module, props, FX và decal</dd></div><div><dt>Demo scene</dt><dd>Có · 1 lâu đài đi lại được bằng camera demo first-person</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/historic/gothic-horror-castle-modular-kit-urp-424130" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="gothic"> So sánh<span class="sr-only"> Gothic Horror Castle – Modular Kit URP</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-castleruins" data-id="castleruins" data-region="EmberFortress" data-groups="BD">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/7312f401-4340-4c55-a9b2-2e8c14abf8c9_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Modular Castle Ruins Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/7312f401-4340-4c55-a9b2-2e8c14abf8c9_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Modular Castle Ruins Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · Neo Star</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Modular Castle Ruins Pack</h3>
+    <p class="role">Cầu gãy, tường và tháp cho tuyến tiến công</p>
+    <p class="price">9,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 · bảng ở 2020.3.1f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>Hãng công bố tương thích Built-in/URP/HDRP · lấy vật liệu URP; mức thiết lập trên 6.6 CHƯA XÁC MINH</dd></div></dl>
+    <p class="fit">Tận dụng tường vỡ và trụ cầu để nối Gothic Horror Castle với vách bazan. So tỷ lệ gạch và độ thô đá trước khi ráp trực tiếp.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>Đá, tường, tháp, cầu · có FBX</dd></div><div><dt>Texture</dt><dd>Diffuse, normal, roughness 2K</dd></div><div><dt>Material</dt><dd>Có thông tin pipeline · số material CHƯA XÁC MINH</dd></div><div><dt>Prefab</dt><dd>Có · prefab có ba LOD, kèm công cụ ráp</dd></div><div><dt>Demo scene</dt><dd>Video demo có · file scene Unity CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/dungeons/modular-castle-ruins-pack-209228" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="castleruins"> So sánh<span class="sr-only"> Modular Castle Ruins Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-volcanic" data-id="volcanic" data-region="EmberFortress" data-groups="BD">
+  <a class="visual" href="https://media.fab.com/image_previews/gallery_images/040a6ceb-df5f-49b6-968b-321772745664/c04adeb1-0a18-47d0-8667-6e23dc7ee6a9.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Stylized Textures Vol. 9 - Volcanic &amp; Infernal - 12 PBR Materials">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://media.fab.com/image_previews/gallery_images/040a6ceb-df5f-49b6-968b-321772745664/c04adeb1-0a18-47d0-8667-6e23dc7ee6a9.jpg" alt="Ảnh do nhà phát hành công bố của Stylized Textures Vol. 9 - Volcanic &amp; Infernal - 12 PBR Materials">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Fab · cancap</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Stylized Textures Vol. 9 - Volcanic &amp; Infernal - 12 PBR Materials</h3>
+    <p class="role">Basalt, tro và dung nham nguội bổ sung</p>
+    <p class="price">Personal 339.048 ₫ · Professional 1.043.769 ₫</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6</dd></div><div><dt>URP / chuyển đổi</dt><dd>Cần đổi Standard Built-in sang URP hoặc dựng URP/Lit từ PNG, nối emission và chỉnh smoothness</dd></div></dl>
+    <p class="fit">Phối tốt với Gothic Castle hoặc Castle Ruins nếu giữ chung tỷ lệ đá và màu gạch. Có bề mặt dung nham tĩnh; chuyển động dung nham cần hiệu ứng riêng. Tác giả công bố dùng AI hỗ trợ.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>Không · gói vật liệu</dd></div><div><dt>Texture</dt><dd>PNG 2K/4K, 6 vật liệu có emission</dd></div><div><dt>Material</dt><dd>12 material Built-in và thiết lập Blender</dd></div><div><dt>Prefab</dt><dd>Không được liệt kê</dd></div><div><dt>Demo scene</dt><dd>Không được liệt kê</dd></div></dl>
+      <p><a href="https://www.fab.com/eula" target="_blank" rel="noopener noreferrer">Fab Standard License</a>. Cho phép dùng thương mại trong game và chỉnh sửa để tích hợp. Personal và Professional có cùng phạm vi quyền, giá và điều kiện chọn tier khác nhau.</p>
+    </details>
+    <div class="actions"><a href="https://www.fab.com/listings/ccf4ab8a-43e7-4e30-9ab8-ec577305e16c" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="volcanic"> So sánh<span class="sr-only"> Stylized Textures Vol. 9 - Volcanic &amp; Infernal - 12 PBR Materials</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-kenney" data-id="kenney" data-region="EmberFortress" data-groups="AC">
+  <a class="visual" href="https://kenney.nl/media/pages/assets/castle-kit/b047abca12-1711543631/sample.png" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Castle Kit">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://kenney.nl/media/pages/assets/castle-kit/b047abca12-1711543631/sample.png" alt="Ảnh do nhà phát hành công bố của Castle Kit">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Kenney · Kenney</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Castle Kit</h3>
+    <p class="role">Nền low-poly miễn phí</p>
+    <p class="price">0 USD · đóng góp tùy chọn</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6</dd></div><div><dt>URP / chuyển đổi</dt><dd>Kit mô hình · thiết lập vật liệu URP trong Unity khi cần, không có demo pipeline được công bố</dd></div></dl>
+    <p class="fit">Hợp với bản stylized nhẹ khi đi chung Quaternius hoặc KayKit. Dùng làm khối kiến trúc xa hoặc xây bố cục; hình khối đơn giản dễ lệch cạnh đá PBR cận cảnh.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>75 biến thể 3D</dd></div><div><dt>Texture</dt><dd>CHƯA XÁC MINH cấu trúc texture trong gói</dd></div><div><dt>Material</dt><dd>CHƯA XÁC MINH material Unity</dd></div><div><dt>Prefab</dt><dd>CHƯA XÁC MINH prefab Unity</dd></div><div><dt>Demo scene</dt><dd>CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>. Cho phép dùng thương mại và sửa. Không bắt buộc ghi công.</p>
+    </details>
+    <div class="actions"><a href="https://kenney.nl/assets/castle-kit?part=c85364d5-f0fa-43cb-8aaa-f12ee6e1184b" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="kenney"> So sánh<span class="sr-only"> Castle Kit</span></label>
+    </div>
+  </div>
+</article></div>
+</section>
+<section class="area" id="ShadowRealm" data-area="ShadowRealm">
+<header class="area-title"><h2>ShadowRealm<span>Cõi bóng tối</span></h2><p>Đặt một cổng vỡ ở trục nhìn, dẫn qua cầu đá giữa ba lớp đảo nổi. Dùng ánh tím ở chân tượng và pha lam ở đảo xa; giữ bề mặt đặt chân rõ viền khi nhìn từ vai Kael.</p></header>
+<p class="priority">Tách quyết định thành nền đi được, cổng và đảo nổi. Ruined Gate đáp ứng phần nền URP. Thử đá đảo, tinh thể wErTT và cổng Quaternius theo bảng màu tối trước khi cân nhắc chuyển HDRP.</p>
+<div class="grid">
+<article class="card" id="asset-gate" data-id="gate" data-region="ShadowRealm" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/314d7cec-43b6-49cb-af1d-ac0d1d6c6c16_scaled.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Ruined Gate - Modular Fantasy Environment with Ground Builder (URP)">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/314d7cec-43b6-49cb-af1d-ac0d1d6c6c16_scaled.jpg" alt="Ảnh do nhà phát hành công bố của Ruined Gate - Modular Fantasy Environment with Ground Builder (URP)">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · PixeliusVita</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Ruined Gate - Modular Fantasy Environment with Ground Builder (URP)</h3>
+    <p class="role">Nền URP cho cổng và phế tích</p>
+    <p class="price">59,99 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · bảng ở 6000.5.6f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP gốc · demo dùng Timeline theo hãng</dd></div></dl>
+    <p class="fit">Cổng và cầu có dáng đủ mạnh cho một arena, đá và vật liệu đồng bộ. Dùng làm phần mặt đất và cổng, thêm đảo nổi riêng vì bộ này thiên về phế tích trên nền.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>146 mesh kit, 13 FBX; cổng, cầu, vách, đá và cột</dd></div><div><dt>Texture</dt><dd>42 PNG</dd></div><div><dt>Material</dt><dd>28 material, 7 shader môi trường</dd></div><div><dt>Prefab</dt><dd>172, gồm 85 có LOD group</dd></div><div><dt>Demo scene</dt><dd>Có · 7 demo bố cục</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/ruined-gate-modular-fantasy-environment-with-ground-builder-urp-430512" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="gate"> So sánh<span class="sr-only"> Ruined Gate - Modular Fantasy Environment with Ground Builder (URP)</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-fabsky" data-id="fabsky" data-region="ShadowRealm" data-groups="BD">
+  <a class="visual" href="https://media.fab.com/image_previews/gallery_images/36741615-1c72-4b8a-a3ed-caf0596964c6/aa8d4d70-1d24-44d1-96c7-77f7fafdbdce.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Floating Islands - Low Poly Stylized Modular Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://media.fab.com/image_previews/gallery_images/36741615-1c72-4b8a-a3ed-caf0596964c6/aa8d4d70-1d24-44d1-96c7-77f7fafdbdce.jpg" alt="Ảnh do nhà phát hành công bố của Floating Islands - Low Poly Stylized Modular Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Fab · wErTT</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Floating Islands - Low Poly Stylized Modular Pack</h3>
+    <p class="role">Bổ sung đảo nổi, đá và tinh thể</p>
+    <p class="price">Personal 391.250 ₫ · Professional 913.265 ₫</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 · định dạng trung tính</dd></div><div><dt>URP / chuyển đổi</dt><dd>Không có URP gốc · import mesh và dựng material URP cùng emission mask</dd></div></dl>
+    <p class="fit">Lấy đá, mặt dưới đảo và tinh thể; giữ nhà và cây khỏi cụm phế tích nếu muốn tránh vẻ cổ tích. Tác giả đánh dấu dùng AI trên Fab.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>44 asset, có đảo, đá, cầu, tinh thể; mô tả có FBX/OBJ/GLB/Blend, mục định dạng Fab liệt kê Blend và GLB/glTF/USDZ</dd></div><div><dt>Texture</dt><dd>Atlas 256 × 192 và mask emission</dd></div><div><dt>Material</dt><dd>1 material chung ở nguồn</dd></div><div><dt>Prefab</dt><dd>Không có prefab Unity được liệt kê</dd></div><div><dt>Demo scene</dt><dd>Có diorama GLB để xem · không thấy scene Unity</dd></div></dl>
+      <p><a href="https://www.fab.com/eula" target="_blank" rel="noopener noreferrer">Fab Standard License</a>. Cho phép dùng thương mại trong game và chỉnh sửa để tích hợp. Personal và Professional có cùng phạm vi quyền, giá và điều kiện chọn tier khác nhau.</p>
+    </details>
+    <div class="actions"><a href="https://www.fab.com/listings/dc0b2d37-3508-43ec-bf4d-f46e86119b26" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="fabsky"> So sánh<span class="sr-only"> Floating Islands - Low Poly Stylized Modular Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-ruins" data-id="ruins" data-region="ShadowRealm" data-groups="AD">
+  <a class="visual" href="https://quaternius.com/assets/images/fullres/ultimatemodularruins.jpg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Ultimate Modular Ruins Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://quaternius.com/assets/images/fullres/ultimatemodularruins.jpg" alt="Ảnh do nhà phát hành công bố của Ultimate Modular Ruins Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Quaternius · Quaternius</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Ultimate Modular Ruins Pack</h3>
+    <p class="role">Phế tích nhẹ để phủ lên đảo nổi</p>
+    <p class="price">0 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6</dd></div><div><dt>URP / chuyển đổi</dt><dd>Model trung tính · import FBX và dựng material URP; không cần chuyển scene HDRP</dd></div></dl>
+    <p class="fit">Phối dễ với Medieval Village MegaKit hoặc wErTT sau khi thống nhất bảng màu. Tận dụng cửa gãy và cột ở đảo xa để lập hình khối, thay vì thêm nhiều props nhỏ cùng lúc.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>FBX, OBJ, Blend · vòm, tường, phế tích, đạo cụ</dd></div><div><dt>Texture</dt><dd>Có ghi textured; kích thước CHƯA XÁC MINH</dd></div><div><dt>Material</dt><dd>CHƯA XÁC MINH material Unity</dd></div><div><dt>Prefab</dt><dd>CHƯA XÁC MINH prefab Unity</dd></div><div><dt>Demo scene</dt><dd>CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>. Cho phép dùng thương mại và sửa. Không bắt buộc ghi công.</p>
+    </details>
+    <div class="actions"><a href="https://quaternius.com/packs/ultimatemodularruins.html" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="ruins"> So sánh<span class="sr-only"> Ultimate Modular Ruins Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-sketch" data-id="sketch" data-region="ShadowRealm" data-groups="AD">
+  <a class="visual" href="https://media.sketchfab.com/models/4dad3b80562842f88d6568c5e1c469c2/thumbnails/d8b6fb00280c4af1b8b9fa05e74163c2/blob.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Ancient Ruins Pack">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://media.sketchfab.com/models/4dad3b80562842f88d6568c5e1c469c2/thumbnails/d8b6fb00280c4af1b8b9fa05e74163c2/blob.jpeg" alt="Ảnh do nhà phát hành công bố của Ancient Ruins Pack">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Sketchfab · Hawtor Studio (@zul_gv)</p><div class="chips"><span class="chip" title="Miễn phí hoặc có tier miễn phí">A</span><span class="chip" title="Tài nguyên bổ sung">D</span></div></div>
+    <h3>Ancient Ruins Pack</h3>
+    <p class="role">Cột và tường PBR làm điểm nhấn</p>
+    <p class="price">0 USD · tải miễn phí trên listing</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>CHƯA XÁC MINH Unity 6 · định dạng tải CHƯA XÁC MINH</dd></div><div><dt>URP / chuyển đổi</dt><dd>Không có URP gốc được công bố · dựng URP/Lit với các map nguồn nếu định dạng nhập phù hợp</dd></div></dl>
+    <p class="fit">Dùng có chọn lọc làm cổng hoặc tượng đổ trong nhánh bán hiện thực. Kiểm tra polycount ở cự ly camera và ghi công tác giả theo CC BY 4.0.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>Bộ mô-đun tường và cột · viewer liệt kê 115,8K tam giác cho cả bộ</dd></div><div><dt>Texture</dt><dd>Map màu, roughness, bump theo tác giả</dd></div><div><dt>Material</dt><dd>2 material nguồn</dd></div><div><dt>Prefab</dt><dd>CHƯA XÁC MINH prefab Unity</dd></div><div><dt>Demo scene</dt><dd>Có viewer Sketchfab · scene Unity CHƯA XÁC MINH</dd></div></dl>
+      <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Cho phép dùng thương mại và sửa. Phải ghi công, dẫn nguồn, dẫn giấy phép và ghi rõ nếu đã chỉnh sửa.</p>
+    </details>
+    <div class="actions"><a href="https://sketchfab.com/3d-models/ancient-ruins-pack-4dad3b80562842f88d6568c5e1c469c2" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="sketch"> So sánh<span class="sr-only"> Ancient Ruins Pack</span></label>
+    </div>
+  </div>
+</article>
+<article class="card" id="asset-unitysky" data-id="unitysky" data-region="ShadowRealm" data-groups="BC">
+  <a class="visual" href="https://assetstorev1-prd-cdn.unity3d.com/key-image/a02f6847-1839-4e9d-ae05-18e8969c27bb.jpg?v=1" target="_blank" rel="noopener noreferrer" aria-label="Mở ảnh gốc của Floating Islands Environment">
+    <img loading="lazy" referrerpolicy="no-referrer" width="960" height="540" src="https://assetstorev1-prd-cdn.unity3d.com/key-image/a02f6847-1839-4e9d-ae05-18e8969c27bb.jpg?v=1" alt="Ảnh do nhà phát hành công bố của Floating Islands Environment">
+    <span class="image-fallback" hidden>Mở ảnh gốc</span>
+  </a>
+  <div class="card-body">
+    <div class="row"><p class="source">Unity Asset Store · Ravibio</p><div class="chips"><span class="chip" title="Trả phí hoặc có tier trả phí">B</span><span class="chip" title="Bộ môi trường làm nền">C</span></div></div>
+    <h3>Floating Islands Environment</h3>
+    <p class="role">Tham chiếu bố cục đảo lớn HDRP</p>
+    <p class="price">20,00 USD</p>
+    <dl class="specs"><div><dt>Unity 6</dt><dd>Có · 6000.0.23f1</dd></div><div><dt>URP / chuyển đổi</dt><dd>URP không tương thích theo Store · HDRP Layered Lit, cần dựng lại shader/material và lighting khi chuyển</dd></div></dl>
+    <p class="fit">Silhouette đảo mạnh và có chất liệu tự nhiên. So sánh về hình ảnh; khối đảo lớn được ghi 100K–150K tam giác ở LOD0 và cần cân nhắc chi phí chuyển URP.</p>
+    <details><summary>Thành phần và giấy phép</summary><dl class="specs"><div><dt>Model</dt><dd>12 đảo, cây đỏ, đá và mặt vách, có LOD</dd></div><div><dt>Texture</dt><dd>PBR chủ yếu 4K, một số 2K</dd></div><div><dt>Material</dt><dd>HDRP Layered Lit cho đảo</dd></div><div><dt>Prefab</dt><dd>Danh sách prefab CHƯA XÁC MINH</dd></div><div><dt>Demo scene</dt><dd>Có · demo HDRP</dd></div></dl>
+      <p><a href="https://unity.com/legal/as-terms" target="_blank" rel="noopener noreferrer">Standard Unity Asset Store EULA</a>. Cho phép dùng trong game thương mại khi đóng gói trong sản phẩm theo EULA.</p>
+    </details>
+    <div class="actions"><a href="https://assetstore.unity.com/packages/3d/environments/fantasy/floating-islands-environment-235593" target="_blank" rel="noopener noreferrer">Trang sản phẩm ↗</a>
+      <label class="pin"><input type="checkbox" data-compare="unitysky"> So sánh<span class="sr-only"> Floating Islands Environment</span></label>
+    </div>
+  </div>
+</article></div>
+</section>
+<section id="phoi-bo" class="combos"><h2>Phối bộ và hướng hình ảnh</h2><div class="combo-grid"><article><h3>Stylized nhất quán</h3><p>Medieval Village - Stylized Exterior Pack → Dark Fantasy Forest &amp; Ruins → The Crypts. Dùng đá và bụi Quaternius ở vùng chuyển tiếp, giữ tông gỗ nâu xám, nền lam lạnh và nguồn sáng hổ phách. Cho EmberFortress dùng hình khối Gothic Horror Castle, nhưng giảm chi tiết PBR ở cự ly gần để khớp Kael. Cho ShadowRealm dùng kiến trúc Ruined Gate và đá đảo wErTT đã chỉnh bảng màu.</p></article><article><h3>Bán hiện thực, ưu tiên chiều sâu</h3><p>Medieval Viking Dark Village → Dead Tree Pack ở rìa rừng → Gothic Dungeon Environment → Gothic Horror Castle, thêm basalt và emission magma của cancap. Lặp lại đá ẩm, sắt xỉn và da cũ, dùng ánh cam cho EmberFortress và tím cho ShadowRealm. Nhánh này đòi hỏi cân lại mật độ chi tiết và material của nhân vật.</p></article><article><h3>Bắt đầu với ngân sách thấp</h3><p>Medieval Village MegaKit Standard, Stylized Nature MegaKit Standard, KayKit Free, Castle Kit và Ultimate Modular Ruins Pack. Mua tier Source khi đã xác định giá trị của prefab/shader. Đặt một điểm nhấn có silhouette khác nhau cho mỗi khu vực để các kit modular ít lộ lặp.</p></article><article><h3>Các cặp dễ lệch phong cách</h3><p>Tránh đặt Castle Kit hoặc KayKit sát Gothic Dungeon Environment ở cận cảnh. Vật liệu phẳng và hình khối tròn sẽ nổi bật trên đá ướt nhiều lớp. Tách cây xanh Ghibli và nhà đảo wErTT ra khỏi rừng chết hoặc phế tích PBR nếu giữ nguyên màu. Dùng ảnh Fab UE5 và Floating Islands Environment HDRP làm chuẩn bố cục khi ưu tiên tích hợp URP nhanh.</p></article></div></section>
+<section class="references"><h2>Nguồn đối chiếu</h2><p><a href="https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0" target="_blank" rel="noopener noreferrer">KayKit Dungeon Remastered · kho GitHub của tác giả</a> · <a href="https://quaternius.com/packs/medievalvillagemegakit.html" target="_blank" rel="noopener noreferrer">Medieval Village MegaKit · công bố của Quaternius</a> · <a href="https://assetstore.unity.com/packages/3d/environments/dungeons/the-crypts-stylized-dungeon-asset-pack-urp-370136#description" target="_blank" rel="noopener noreferrer">The Crypts · Unity Play và yêu cầu Decal trong mục Description</a> · <a href="https://dev.epicgames.com/documentation/fab/licenses-and-pricing-in-fab" target="_blank" rel="noopener noreferrer">Fab · điều kiện chọn Personal/Professional</a></p></section>
+</main>
+<script id="catalog-data" type="application/json">{"exterior": {"id": "exterior", "name": "Medieval Village - Stylized Exterior Pack", "author": "npcslayer0928", "store": "Unity Asset Store", "group": "BC", "role": "Nền stylized gần nhất với nhân vật hiện tại", "price": "24,99 USD", "license": "U", "unity": "Có · 6000.6.5f1", "urp": "URP gốc · chọn bản URP", "Model": "FBX, nhà gỗ, tháp, chợ, xe và hàng rào", "Texture": "Atlas màu, foliage, emission", "Material": "URP Lit, shader gió và đèn", "Prefab": "Có · 391 theo phần kỹ thuật", "Demo scene": "Có · 6 theo phần kỹ thuật", "fit": "Tỷ lệ, hình khối và bảng màu dễ đồng bộ với Kael. Dùng tháp canh hoặc cổng đá làm điểm định hướng, hạ độ bão hòa mái, để lửa là điểm màu ấm. Listing còn mô tả số lượng thấp hơn ở đoạn cũ. Tác giả công bố dùng AI hỗ trợ.", "region": "AshenVillage", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/medieval-village-stylized-exterior-pack-421084", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/025eb1e5-c62e-4366-9ffe-3d66dc096d8b_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "viking": {"id": "viking", "name": "Medieval Viking Dark Village Environment", "author": "BEFOUR STUDIOS", "store": "Unity Asset Store", "group": "BC", "role": "Nền điện ảnh, chi tiết cao", "price": "59,99 USD", "license": "U", "unity": "CHƯA XÁC MINH · bảng ở 2021.3.6f1", "urp": "Có bản URP riêng · chọn demo URP, không cần chuyển HDRP", "Model": "276 mesh, kiến trúc gỗ, hàng rào, thùng, đuốc", "Texture": "58, từ 2K đến 8K", "Material": "23 material, shader dùng cho URP và HDRP theo hãng", "Prefab": "CHƯA XÁC MINH số và danh sách prefab", "Demo scene": "Có · demo/overview và bản demo theo pipeline", "fit": "Mạnh về mái nhà, lửa và lớp không khí. Nội thất nhà để trống sẵn cho bố trí. Ưu tiên nhánh bán hiện thực, dự trù cân lại vật liệu và chi tiết nhân vật.", "region": "AshenVillage", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/medieval-viking-dark-village-environment-267549", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/16b1cae7-7c25-4ac5-89d0-747bb98cca3e_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "mega": {"id": "mega", "name": "Medieval Village MegaKit", "author": "Quaternius", "store": "itch.io", "group": "ABC", "role": "Nền modular miễn phí một phần", "price": "Standard miễn phí theo mức tự chọn · Pro từ 9,99 USD · Source từ 14,99 USD", "license": "Z", "unity": "CHƯA XÁC MINH phiên bản Unity 6 cụ thể · Source công bố 2022.3.4", "urp": "URP có trong Source · Standard/Pro dùng file model và tự gán shader URP", "Model": "FBX, OBJ, glTF · 300+ ở bộ đầy đủ, Standard chỉ một phần", "Texture": "Có texture", "Material": "Source có shader đổi độ cũ/màu và collider", "Prefab": "Source có triển khai Unity · số prefab CHƯA XÁC MINH", "Demo scene": "CHƯA XÁC MINH demo Unity trong từng tier", "fit": "Vách có mặt trong và ngoài, thuận tiện làm lối xuyên nhà. Đồng bộ tốt với đá/cây Quaternius. Để dành tông tối cho chân tường và nội thất, giữ đường đi đủ sáng.", "region": "AshenVillage", "url": "https://quaternius.itch.io/medieval-village-megakit", "image": "https://img.itch.zone/aW1nLzI0MzM2NTQyLmpwZw==/original/60QpPq.jpg", "licenseName": "CC0 1.0 Universal"}, "fabvillage": {"id": "fabvillage", "name": "Modular Medieval Village Pack", "author": "MurryLabs", "store": "Fab", "group": "BC", "role": "Tham chiếu hình ảnh UE5", "price": "Personal 2.087.800 ₫ · Professional 5.219.892 ₫", "license": "F", "unity": "Không · listing chỉ có Unreal Engine", "urp": "Không có URP · UE5/Nanite/Lumen; cần xuất hình học hợp lệ và dựng lại hệ thống, chi tiết xuất CHƯA XÁC MINH", "Model": "310+ mesh, 14 bố cục nhà đã ráp trong UE", "Texture": "Có landscape 5 lớp · tổng texture CHƯA XÁC MINH", "Material": "7 material liền mạch, vật liệu landscape UE", "Prefab": "Unity không có · layout nhà có trong UE", "Demo scene": "Có hai map UE", "fit": "Ảnh bố cục làng và ánh sáng rất hợp để tham khảo. Chi phí chuyển đổi cao, giữ ở vai trò tham chiếu trong danh sách hiện tại.", "region": "AshenVillage", "url": "https://www.fab.com/listings/dcb7d522-26ff-4f94-81e9-e1be705db277", "image": "https://media.fab.com/image_previews/gallery_images/cb352bd1-80d6-4739-a73b-5408de5ee121/dd15ddee-75e2-4c03-b8c3-3d2853c8e2c7.jpg", "licenseName": "Fab Standard License"}, "darkforest": {"id": "darkforest", "name": "Dark Fantasy Forest & Ruins - Low Poly Stylized Environment", "author": "UnicornWay", "store": "Unity Asset Store", "group": "BC", "role": "Nền Dark Fantasy URP sát chủ đề nhất", "price": "14,99 USD khuyến mãi · giá niêm yết 29,99 USD", "license": "U", "unity": "Có · 6000.3.22f1, hãng ghi 6000.3 trở lên", "urp": "URP 17.3+ gốc · sương mặt đất cần Full Screen Pass Renderer Feature của gói", "Model": "139 mesh, rừng chết, nhà thờ, bàn tế, phế tích", "Texture": "9 texture hỗ trợ, mesh dùng vertex color", "Material": "20 material, có material vertex color; không có PBR map cho mesh", "Prefab": "160, gồm 5 prefab VFX", "Demo scene": "Có · demo 170 × 170 m và overview", "fit": "Có sương, cây phát sáng và đuốc để dẫn mắt. Dùng gốc cây và đá silhouette lớn trước, hạn chế dày đặc trong vùng đánh. Hãng ghi không có LOD và có sử dụng công cụ AI.", "region": "WhisperingForest", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/dark-fantasy-forest-ruins-low-poly-stylized-environment-432248", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/c676acd4-4b2c-48f9-b805-9d31775109b2_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "deadtrees": {"id": "deadtrees", "name": "Dead Tree Pack", "author": "Jesse Mario", "store": "Unity Asset Store", "group": "BD", "role": "Thân xoắn, rễ trồi và cây đổ bổ sung", "price": "26,99 USD", "license": "U", "unity": "CHƯA XÁC MINH Unity 6 · bảng ở 2021.3.15f1c1", "urp": "Có URP/Lit cho asset · demo dựng bằng HDRP nên cần dựng lại lighting/scene theo URP nếu muốn tái tạo", "Model": "59 mẫu cây chết; phần kỹ thuật liệt kê 72 mesh", "Texture": "124 texture PBR, 512–2048 px", "Material": "41 material theo listing, gồm URP/Lit", "Prefab": "Có · LOD0–2 theo hãng", "Demo scene": "Có · HDRP", "fit": "Tốt cho rễ lớn và điểm nhấn sống động trong nhánh bán hiện thực. Dùng vài cây chủ đạo ở xa nếu phối với rừng vertex color; vỏ PBR chi tiết dễ lệch khi đứng cạnh cây low-poly.", "region": "WhisperingForest", "url": "https://assetstore.unity.com/packages/3d/vegetation/trees/dead-tree-pack-239578", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/a7c8abdc-f12c-419b-9236-6fda2d5ee0ab_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "nature": {"id": "nature", "name": "Stylized Nature MegaKit", "author": "Quaternius", "store": "itch.io", "group": "ABD", "role": "Đá, bụi và thảm thực vật bổ sung", "price": "Standard miễn phí theo mức tự chọn · Pro từ 9,99 USD · Source từ 14,99 USD", "license": "Z", "unity": "CHƯA XÁC MINH Unity 6 cụ thể · Source công bố 2022.3.3", "urp": "URP ở tier Source · Standard/Pro gán shader URP khi import model", "Model": "116 mẫu theo trang sản phẩm, FBX/OBJ/glTF; số lượng tùy tier", "Texture": "Có · các model có texture theo hãng", "Material": "Shader stylized có trong Source", "Prefab": "Source có triển khai Unity · số prefab CHƯA XÁC MINH", "Demo scene": "CHƯA XÁC MINH", "fit": "Giữ đá, rễ và bụi nền. Bảng màu Ghibli cần giảm bão hòa trước khi đặt cạnh nhà thờ và rừng chết; cây sáng chỉ nên dùng ở cửa rừng.", "region": "WhisperingForest", "url": "https://quaternius.itch.io/stylized-nature-megakit", "image": "https://img.itch.zone/aW1hZ2UvMjg2MjIxNC8xNzEwOTU4Ny5wbmc=/original/R7DE6B.png", "licenseName": "CC0 1.0 Universal"}, "fabforest": {"id": "fabforest", "name": "Fantasy Forest", "author": "Etherion Designs", "store": "Fab", "group": "BC", "role": "Tham chiếu ánh sáng đầm lầy", "price": "Personal 2.609.815 ₫ · Professional 2.870.823 ₫", "license": "F", "unity": "Không có bản Unity trên listing này", "urp": "Không có URP · gói chỉ UE; foliage, material và hiệu ứng phải dựng lại nếu làm bản chuyển", "Model": "Cây, thực vật, nấm phát sáng, thực vật đầm lầy", "Texture": "Tác giả nêu texture tối thiểu 4096 × 4096", "Material": "Material UE, hiệu ứng và hệ thống UE", "Prefab": "Unity không có · asset/Blueprint của UE", "Demo scene": "Có hai level UE · Peaceful Forest và Scary Swamp", "fit": "Tham khảo cách tách sương lạnh khỏi đèn chỉ đường và dùng nấm phát sáng ở cuối tầm nhìn. Bản Fab này chỉ nên dùng so sánh hình ảnh.", "region": "WhisperingForest", "url": "https://www.fab.com/listings/cc30441e-6153-4260-a730-4406209f3fd7", "image": "https://media.fab.com/image_previews/gallery_images/8d9e7fea-6647-4d1b-8330-66743ef77343/6cb9036a-b2ec-4eac-a345-297b54345674.png", "licenseName": "Fab Standard License"}, "crypts": {"id": "crypts", "name": "The Crypts - Stylized Dungeon Asset Pack URP", "author": "CaliberUk", "store": "Unity Asset Store", "group": "BC", "role": "Nền third-person sát yêu cầu nhất", "price": "4,99 USD", "license": "UX", "unity": "Có · 6000.2.14f1", "urp": "URP gốc · decal cần Decal Renderer Feature", "Model": "468 mesh, đại sảnh, hố chôn và đạo cụ", "Texture": "98 texture", "Material": "44 material, Shader Graph", "Prefab": "694", "Demo scene": "Có · showcase và scene tham chiếu prefab, có demo Unity Play", "fit": "Trang sản phẩm nhắm camera góc nhìn thứ ba và nhân vật cỡ 2 m. Dùng đại sảnh làm mốc, ưu tiên mô-đun tường và sàn trước hệ tương tác demo.", "region": "HollowCatacombs", "url": "https://assetstore.unity.com/packages/3d/environments/dungeons/the-crypts-stylized-dungeon-asset-pack-urp-370136", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/5c9aefa7-b185-46bb-91ed-287c4d641c9e_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA · Extension Asset"}, "abbey": {"id": "abbey", "name": "Gothic Dungeon Environment", "author": "Tuffpolygon", "store": "Unity Asset Store", "group": "BC", "role": "Nền Gothic bán hiện thực", "price": "29,50 USD khuyến mãi · giá niêm yết 59 USD", "license": "U", "unity": "Có · 6000.3.26f1", "urp": "URP 17.3 · demo Deferred, có shader nước và đá ẩm riêng", "Model": "Kiến trúc tu viện, hầm, thư viện và quách", "Texture": "218 texture theo phần kỹ thuật", "Material": "Material PBR và shader riêng", "Prefab": "Khoảng 440 prefab theo phần kỹ thuật", "Demo scene": "Có · 4 với biến thể sáng tối", "fit": "Cùng mã 208983 có tiêu đề Flooded Gothic Abbey Environment ở trang cũ. Cột vòm, đá ướt và mộ có chiều sâu rõ; demo có nhiều vật thể, nên tách một cụm hầm mộ để đánh giá hiệu năng trước khi dùng cả map.", "region": "HollowCatacombs", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/gothic-dungeon-environment-208983", "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/93325baf-75cc-40a0-bc79-5962335d0270.jpg?v=1", "licenseName": "Standard Unity Asset Store EULA"}, "kay": {"id": "kay", "name": "KayKit - Dungeon Pack", "author": "Kay Lousberg (KayKit)", "store": "itch.io / GitHub chính chủ", "group": "ABC", "role": "Nền modular nhẹ và dễ bố trí", "price": "Free 0 USD · Extra từ 7,95 USD · Source từ 11,95 USD", "license": "Z", "unity": "CHƯA XÁC MINH Unity 6 cụ thể · có FBX đã chỉnh scale/orientation cho Unity", "urp": "Model/atlas trung tính · tạo material URP, không có cảnh URP gốc được công bố", "Model": "200+ module và props, FBX, glTF, OBJ", "Texture": "Atlas màu 1024 × 1024", "Material": "Có atlas để tạo material · material Unity CHƯA XÁC MINH", "Prefab": "Prefab Unity CHƯA XÁC MINH", "Demo scene": "Demo Unity CHƯA XÁC MINH", "fit": "Khớp hình khối nhân vật low-poly và thích hợp thử bố cục nhanh. Xây depth bằng vòm lặp, quách và đuốc thưa; cần chỉnh màu để bớt cảm giác hầm ngục tươi sáng.", "region": "HollowCatacombs", "url": "https://kaylousberg.itch.io/kaykit-dungeon-pack", "image": "https://img.itch.zone/aW1hZ2UvMTkxNTc0OC8yODUyOTczNS5wbmc=/original/q%2FBIjF.png", "licenseName": "CC0 1.0 Universal"}, "gothic": {"id": "gothic", "name": "Gothic Horror Castle – Modular Kit URP", "author": "AZIZ 3D ART", "store": "Unity Asset Store", "group": "BC", "role": "Nền pháo đài có cảnh hoàn chỉnh", "price": "19,99 USD", "license": "U", "unity": "Có · 6000.6.0f1", "urp": "URP 17 gốc · decal cần renderer feature", "Model": "159 module kiến trúc và 75 props, tháp, cầu thang, cổng", "Texture": "PBR 2K", "Material": "102 material, shader đá cũ URP riêng", "Prefab": "Có · module, props, FX và decal", "Demo scene": "Có · 1 lâu đài đi lại được bằng camera demo first-person", "fit": "Lâu đài trên mỏm đá, cổng sắt và tháp tạo dáng rõ. Kiểm tra hành lang, cầu thang bằng camera Kael trước khi dùng nội thất. Hãng công bố dùng AI hỗ trợ quy trình.", "region": "EmberFortress", "url": "https://assetstore.unity.com/packages/3d/environments/historic/gothic-horror-castle-modular-kit-urp-424130", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/2dfaedaa-0145-4152-bdce-44981b86361d_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "castleruins": {"id": "castleruins", "name": "Modular Castle Ruins Pack", "author": "Neo Star", "store": "Unity Asset Store", "group": "BD", "role": "Cầu gãy, tường và tháp cho tuyến tiến công", "price": "9,99 USD", "license": "U", "unity": "CHƯA XÁC MINH Unity 6 · bảng ở 2020.3.1f1", "urp": "Hãng công bố tương thích Built-in/URP/HDRP · lấy vật liệu URP; mức thiết lập trên 6.6 CHƯA XÁC MINH", "Model": "Đá, tường, tháp, cầu · có FBX", "Texture": "Diffuse, normal, roughness 2K", "Material": "Có thông tin pipeline · số material CHƯA XÁC MINH", "Prefab": "Có · prefab có ba LOD, kèm công cụ ráp", "Demo scene": "Video demo có · file scene Unity CHƯA XÁC MINH", "fit": "Tận dụng tường vỡ và trụ cầu để nối Gothic Horror Castle với vách bazan. So tỷ lệ gạch và độ thô đá trước khi ráp trực tiếp.", "region": "EmberFortress", "url": "https://assetstore.unity.com/packages/3d/environments/dungeons/modular-castle-ruins-pack-209228", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/7312f401-4340-4c55-a9b2-2e8c14abf8c9_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "volcanic": {"id": "volcanic", "name": "Stylized Textures Vol. 9 - Volcanic & Infernal - 12 PBR Materials", "author": "cancap", "store": "Fab", "group": "BD", "role": "Basalt, tro và dung nham nguội bổ sung", "price": "Personal 339.048 ₫ · Professional 1.043.769 ₫", "license": "F", "unity": "CHƯA XÁC MINH Unity 6", "urp": "Cần đổi Standard Built-in sang URP hoặc dựng URP/Lit từ PNG, nối emission và chỉnh smoothness", "Model": "Không · gói vật liệu", "Texture": "PNG 2K/4K, 6 vật liệu có emission", "Material": "12 material Built-in và thiết lập Blender", "Prefab": "Không được liệt kê", "Demo scene": "Không được liệt kê", "fit": "Phối tốt với Gothic Castle hoặc Castle Ruins nếu giữ chung tỷ lệ đá và màu gạch. Có bề mặt dung nham tĩnh; chuyển động dung nham cần hiệu ứng riêng. Tác giả công bố dùng AI hỗ trợ.", "region": "EmberFortress", "url": "https://www.fab.com/listings/ccf4ab8a-43e7-4e30-9ab8-ec577305e16c", "image": "https://media.fab.com/image_previews/gallery_images/040a6ceb-df5f-49b6-968b-321772745664/c04adeb1-0a18-47d0-8667-6e23dc7ee6a9.jpg", "licenseName": "Fab Standard License"}, "kenney": {"id": "kenney", "name": "Castle Kit", "author": "Kenney", "store": "Kenney", "group": "AC", "role": "Nền low-poly miễn phí", "price": "0 USD · đóng góp tùy chọn", "license": "Z", "unity": "CHƯA XÁC MINH Unity 6", "urp": "Kit mô hình · thiết lập vật liệu URP trong Unity khi cần, không có demo pipeline được công bố", "Model": "75 biến thể 3D", "Texture": "CHƯA XÁC MINH cấu trúc texture trong gói", "Material": "CHƯA XÁC MINH material Unity", "Prefab": "CHƯA XÁC MINH prefab Unity", "Demo scene": "CHƯA XÁC MINH", "fit": "Hợp với bản stylized nhẹ khi đi chung Quaternius hoặc KayKit. Dùng làm khối kiến trúc xa hoặc xây bố cục; hình khối đơn giản dễ lệch cạnh đá PBR cận cảnh.", "region": "EmberFortress", "url": "https://kenney.nl/assets/castle-kit?part=c85364d5-f0fa-43cb-8aaa-f12ee6e1184b", "image": "https://kenney.nl/media/pages/assets/castle-kit/b047abca12-1711543631/sample.png", "licenseName": "CC0 1.0 Universal"}, "gate": {"id": "gate", "name": "Ruined Gate - Modular Fantasy Environment with Ground Builder (URP)", "author": "PixeliusVita", "store": "Unity Asset Store", "group": "BC", "role": "Nền URP cho cổng và phế tích", "price": "59,99 USD", "license": "U", "unity": "Có · bảng ở 6000.5.6f1", "urp": "URP gốc · demo dùng Timeline theo hãng", "Model": "146 mesh kit, 13 FBX; cổng, cầu, vách, đá và cột", "Texture": "42 PNG", "Material": "28 material, 7 shader môi trường", "Prefab": "172, gồm 85 có LOD group", "Demo scene": "Có · 7 demo bố cục", "fit": "Cổng và cầu có dáng đủ mạnh cho một arena, đá và vật liệu đồng bộ. Dùng làm phần mặt đất và cổng, thêm đảo nổi riêng vì bộ này thiên về phế tích trên nền.", "region": "ShadowRealm", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/ruined-gate-modular-fantasy-environment-with-ground-builder-urp-430512", "image": "https://assetstorev1-prd-cdn.unity3d.com/package-screenshot/314d7cec-43b6-49cb-af1d-ac0d1d6c6c16_scaled.jpg", "licenseName": "Standard Unity Asset Store EULA"}, "fabsky": {"id": "fabsky", "name": "Floating Islands - Low Poly Stylized Modular Pack", "author": "wErTT", "store": "Fab", "group": "BD", "role": "Bổ sung đảo nổi, đá và tinh thể", "price": "Personal 391.250 ₫ · Professional 913.265 ₫", "license": "F", "unity": "CHƯA XÁC MINH Unity 6 · định dạng trung tính", "urp": "Không có URP gốc · import mesh và dựng material URP cùng emission mask", "Model": "44 asset, có đảo, đá, cầu, tinh thể; mô tả có FBX/OBJ/GLB/Blend, mục định dạng Fab liệt kê Blend và GLB/glTF/USDZ", "Texture": "Atlas 256 × 192 và mask emission", "Material": "1 material chung ở nguồn", "Prefab": "Không có prefab Unity được liệt kê", "Demo scene": "Có diorama GLB để xem · không thấy scene Unity", "fit": "Lấy đá, mặt dưới đảo và tinh thể; giữ nhà và cây khỏi cụm phế tích nếu muốn tránh vẻ cổ tích. Tác giả đánh dấu dùng AI trên Fab.", "region": "ShadowRealm", "url": "https://www.fab.com/listings/dc0b2d37-3508-43ec-bf4d-f46e86119b26", "image": "https://media.fab.com/image_previews/gallery_images/36741615-1c72-4b8a-a3ed-caf0596964c6/aa8d4d70-1d24-44d1-96c7-77f7fafdbdce.jpg", "licenseName": "Fab Standard License"}, "ruins": {"id": "ruins", "name": "Ultimate Modular Ruins Pack", "author": "Quaternius", "store": "Quaternius", "group": "AD", "role": "Phế tích nhẹ để phủ lên đảo nổi", "price": "0 USD", "license": "Z", "unity": "CHƯA XÁC MINH Unity 6", "urp": "Model trung tính · import FBX và dựng material URP; không cần chuyển scene HDRP", "Model": "FBX, OBJ, Blend · vòm, tường, phế tích, đạo cụ", "Texture": "Có ghi textured; kích thước CHƯA XÁC MINH", "Material": "CHƯA XÁC MINH material Unity", "Prefab": "CHƯA XÁC MINH prefab Unity", "Demo scene": "CHƯA XÁC MINH", "fit": "Phối dễ với Medieval Village MegaKit hoặc wErTT sau khi thống nhất bảng màu. Tận dụng cửa gãy và cột ở đảo xa để lập hình khối, thay vì thêm nhiều props nhỏ cùng lúc.", "region": "ShadowRealm", "url": "https://quaternius.com/packs/ultimatemodularruins.html", "image": "https://quaternius.com/assets/images/fullres/ultimatemodularruins.jpg", "licenseName": "CC0 1.0 Universal"}, "sketch": {"id": "sketch", "name": "Ancient Ruins Pack", "author": "Hawtor Studio (@zul_gv)", "store": "Sketchfab", "group": "AD", "role": "Cột và tường PBR làm điểm nhấn", "price": "0 USD · tải miễn phí trên listing", "license": "BY", "unity": "CHƯA XÁC MINH Unity 6 · định dạng tải CHƯA XÁC MINH", "urp": "Không có URP gốc được công bố · dựng URP/Lit với các map nguồn nếu định dạng nhập phù hợp", "Model": "Bộ mô-đun tường và cột · viewer liệt kê 115,8K tam giác cho cả bộ", "Texture": "Map màu, roughness, bump theo tác giả", "Material": "2 material nguồn", "Prefab": "CHƯA XÁC MINH prefab Unity", "Demo scene": "Có viewer Sketchfab · scene Unity CHƯA XÁC MINH", "fit": "Dùng có chọn lọc làm cổng hoặc tượng đổ trong nhánh bán hiện thực. Kiểm tra polycount ở cự ly camera và ghi công tác giả theo CC BY 4.0.", "region": "ShadowRealm", "url": "https://sketchfab.com/3d-models/ancient-ruins-pack-4dad3b80562842f88d6568c5e1c469c2", "image": "https://media.sketchfab.com/models/4dad3b80562842f88d6568c5e1c469c2/thumbnails/d8b6fb00280c4af1b8b9fa05e74163c2/blob.jpeg", "licenseName": "CC BY 4.0"}, "unitysky": {"id": "unitysky", "name": "Floating Islands Environment", "author": "Ravibio", "store": "Unity Asset Store", "group": "BC", "role": "Tham chiếu bố cục đảo lớn HDRP", "price": "20,00 USD", "license": "U", "unity": "Có · 6000.0.23f1", "urp": "URP không tương thích theo Store · HDRP Layered Lit, cần dựng lại shader/material và lighting khi chuyển", "Model": "12 đảo, cây đỏ, đá và mặt vách, có LOD", "Texture": "PBR chủ yếu 4K, một số 2K", "Material": "HDRP Layered Lit cho đảo", "Prefab": "Danh sách prefab CHƯA XÁC MINH", "Demo scene": "Có · demo HDRP", "fit": "Silhouette đảo mạnh và có chất liệu tự nhiên. So sánh về hình ảnh; khối đảo lớn được ghi 100K–150K tam giác ở LOD0 và cần cân nhắc chi phí chuyển URP.", "region": "ShadowRealm", "url": "https://assetstore.unity.com/packages/3d/environments/fantasy/floating-islands-environment-235593", "image": "https://assetstorev1-prd-cdn.unity3d.com/key-image/a02f6847-1839-4e9d-ae05-18e8969c27bb.jpg?v=1", "licenseName": "Standard Unity Asset Store EULA"}}</script>
+<script>
+const catalog = JSON.parse(document.getElementById('catalog-data').textContent);
+const cards = [...document.querySelectorAll('.card')];
+const inputs = [...document.querySelectorAll('[data-compare]')];
+const picked = new Set();
+const search = document.getElementById('find');
+const region = document.getElementById('filter-region');
+const group = document.getElementById('filter-group');
+const statusText = document.getElementById('feedback');
+const comparePanel = document.getElementById('compare');
+const normalize = value => value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd');
+function filterCards() {
+  const query = normalize(search.value.trim());
+  let count = 0;
+  cards.forEach(card => {
+    const asset = catalog[card.dataset.id];
+    const matching = (!region.value || asset.region === region.value)
+      && (!group.value || asset.group.includes(group.value))
+      && normalize(Object.values(asset).join(' ')).includes(query);
+    card.hidden = !matching;
+    if (matching) count++;
+  });
+  document.querySelectorAll('[data-area]').forEach(area => area.hidden = !area.querySelector('.card:not([hidden])'));
+  document.getElementById('empty').hidden = count > 0;
+  statusText.textContent = count + ' / ' + cards.length + ' asset';
+}
+function refreshComparison() {
+  const assets = [...picked].map(id => catalog[id]);
+  const table = document.getElementById('comparison');
+  table.replaceChildren();
+  comparePanel.hidden = assets.length === 0;
+  inputs.forEach(input => input.disabled = picked.size >= 3 && !input.checked);
+  if (!assets.length) return;
+  const head = table.createTHead().insertRow();
+  const header = document.createElement('th');
+  header.textContent = 'Tiêu chí';
+  head.append(header);
+  assets.forEach(asset => {
+    const th = document.createElement('th');
+    const link = document.createElement('a');
+    link.href = asset.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = asset.name;
+    th.append(link);
+    head.append(th);
+  });
+  const tbody = table.createTBody();
+  [['Khu vực','region'],['Giá','price'],['Giấy phép','licenseName'],['Unity 6','unity'],['URP','urp'],
+   ['Prefab','Prefab'],['Demo','Demo scene'],['Vai trò','role']].forEach(([title,key]) => {
+    const tr = tbody.insertRow();
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = title;
+    tr.append(th);
+    assets.forEach(asset => tr.insertCell().textContent = asset[key]);
+  });
+}
+[search, region, group].forEach(control => control.addEventListener('input', filterCards));
+inputs.forEach(input => input.addEventListener('change', () => {
+  if (input.checked) {
+    if (picked.size === 3) { input.checked = false; return; }
+    picked.add(input.dataset.compare);
+  } else picked.delete(input.dataset.compare);
+  refreshComparison();
+}));
+document.getElementById('clear').addEventListener('click', () => {
+  picked.clear();
+  inputs.forEach(input => input.checked = false);
+  refreshComparison();
+  inputs.find(input => !input.closest('.card').hidden)?.focus();
+});
+document.querySelectorAll('.visual img').forEach(img => {
+  const unavailable = () => {
+    img.hidden = true;
+    img.nextElementSibling.hidden = false;
+  };
+  img.addEventListener('error', unavailable, {once:true});
+  if (img.complete && !img.naturalWidth) unavailable();
+});
+filterCards();
+</script>
+</body>
+</html>

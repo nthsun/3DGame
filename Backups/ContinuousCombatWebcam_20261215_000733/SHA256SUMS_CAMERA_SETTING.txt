@@ -1,0 +1,1 @@
+ed0987f7352f2f594ffdb55426b859c6944a7422fb5724b8387a2bd7e3dc24a6  ProjectSettings/ProjectSettings.asset

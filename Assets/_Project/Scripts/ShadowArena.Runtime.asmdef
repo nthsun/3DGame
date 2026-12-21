@@ -1,0 +1,7 @@
+{
+    "name": "ShadowArena.Runtime",
+    "rootNamespace": "ShadowArena",
+    "references": [
+        "Unity.InputSystem"
+    ]
+}

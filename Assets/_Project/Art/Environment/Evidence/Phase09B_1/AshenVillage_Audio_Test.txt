@@ -1,0 +1,50 @@
+PHASE091 OK Game View focused for simulated input
+PHASE091 OK one existing AudioListener
+PHASE091 OK 21 reused and routed sources
+PHASE091 OK one correct music and one ambience loop
+PHASE091 LEVEL Music RMS=-22.83dBFS peak=0.18974
+PHASE091 OK Music audible PCM signal
+PHASE091 LEVEL Ambience RMS=-27.76dBFS peak=0.15335
+PHASE091 OK Ambience audible PCM signal
+PHASE091 LEVEL SwordLightSwing RMS=-26.71dBFS peak=0.25816
+PHASE091 OK SwordLightSwing audible PCM signal
+PHASE091 OK mixer gain Master
+PHASE091 OK mixer gain Music
+PHASE091 OK mixer gain Ambience
+PHASE091 OK mixer gain SFX
+PHASE091 OK mixer gain UI
+PHASE091 OK footstep from actual movement
+PHASE091 OK Jump once
+PHASE091 OK Landing once
+PHASE091 OK SwordLightSwing once
+PHASE091 OK sword miss stays silent
+PHASE091 OK Rifle once
+PHASE091 OK rifle retains old rolloff balance
+PHASE091 OK SwordLightHit once
+PHASE091 OK FrostCast once
+PHASE091 OK FrostFreeze once
+PHASE091 OK enemy hurt hook
+PHASE091 OK StinkCast once
+PHASE091 OK StinkImpact once
+PHASE091 OK LightningCast once
+PHASE091 OK LightningHit once
+PHASE091 OK SlimeCast once
+PHASE091 OK SlimeSplash once
+PHASE091 OK empty casts do not play hit or freeze
+PHASE091 OK actual parry outcome
+PHASE091 OK actual block outcome
+PHASE091 OK Magic accepted
+PHASE091 OK underfunded Magic rejected
+PHASE091 OK MagicCast once
+PHASE091 OK Block once
+PHASE091 OK Parry once
+PHASE091 OK KaelHurt once
+PHASE091 OK GoblinDeath once
+PHASE091 OK PS webcam mode owns input with sample JSON
+PHASE091 OK Rifle once
+PHASE091 OK returns from PS mode to Keyboard and Mouse
+PHASE091 OK KaelDeath once
+PHASE091 OK VillageMusic once
+PHASE091 OK no duplicate loop on recovery
+PHASE091 OK PCM mix peak=0.61205, no clipping in sampled frames
+PHASE091 PASS Assets/_Project/Scenes/AshenVillage_EnvironmentPreview.unity

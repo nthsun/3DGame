@@ -1,0 +1,70 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ShadowArena.Input
+{
+    [DefaultExecutionOrder(-100)]
+    [DisallowMultipleComponent]
+    public sealed class KaelInput : MonoBehaviour
+    {
+        private InputAction move;
+        private InputAction sprint;
+        private InputAction jump;
+        private InputAction look;
+
+        public bool CursorCaptured { get; private set; }
+        public Vector2 Move => CursorCaptured ? move.ReadValue<Vector2>() : Vector2.zero;
+        public bool Sprint => CursorCaptured && sprint.IsPressed();
+        public bool JumpPressed => CursorCaptured && jump.WasPressedThisFrame();
+        public bool DodgePressed => CursorCaptured && Keyboard.current?.leftAltKey.wasPressedThisFrame == true;
+        public Vector2 Look => CursorCaptured && look.activeControl?.device is Mouse
+            ? look.ReadValue<Vector2>()
+            : Vector2.zero;
+
+        private void OnEnable()
+        {
+            InputActionMap map = InputSystem.actions?.FindActionMap("Player");
+            move = map?.FindAction("Move");
+            sprint = map?.FindAction("Sprint");
+            jump = map?.FindAction("Jump");
+            look = map?.FindAction("Look");
+
+            if (move == null || sprint == null || jump == null || look == null)
+            {
+                Debug.LogError("Kael needs the project-wide Player input map with Move, Sprint, Jump and Look.", this);
+                enabled = false;
+                return;
+            }
+
+            SetCursorCaptured(Application.isFocused);
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
+                SetCursorCaptured(!CursorCaptured);
+            }
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused)
+            {
+                SetCursorCaptured(false);
+            }
+        }
+
+        private void OnDisable()
+        {
+            SetCursorCaptured(false);
+        }
+
+        public void SetCursorCaptured(bool captured)
+        {
+            CursorCaptured = captured && isActiveAndEnabled;
+            Cursor.lockState = CursorCaptured ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !CursorCaptured;
+        }
+    }
+}
